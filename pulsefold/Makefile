@@ -33,7 +33,7 @@ live-check: $(OUT)/pulsefold-live
 $(OUT)/tests: tests/test_monitor.cpp $(HEADER) | $(OUT)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -UNDEBUG -Iinclude $< -o $@
 
-$(OUT)/benchmark: bench/benchmark.cpp bench/workloads.hpp bench/baselines.hpp bench/wide_radix.hpp $(HEADER) | $(OUT)
+$(OUT)/benchmark: bench/benchmark.cpp src/arguments.hpp bench/workloads.hpp bench/baselines.hpp bench/wide_radix.hpp $(HEADER) | $(OUT)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -Iinclude $< -o $@
 
 $(OUT)/scale: bench/scale.cpp $(HEADER) | $(OUT)

@@ -1,4 +1,5 @@
 #include "../include/pulsefold.hpp"
+#include "../src/arguments.hpp"
 #include "baselines.hpp"
 #include "workloads.hpp"
 #include "wide_radix.hpp"
@@ -69,13 +70,12 @@ Time parse_unsigned(const std::string& value) {
     return std::stoull(value);
 }
 
-// Input is a logical event-time replay. The four freshness contracts are
-// explicit experimental overlays and are independent of the sensor firmware.
-Trace read_trace(const std::string& path) {
+// Trace timestamps and deadline thresholds use the same unit.
+Trace read_trace(const std::string& path, Id feeds, const std::vector<Time>& thresholds) {
     Trace trace;
-    trace.config.assign(54, {45'000'000, 90'000'000, 180'000'000, 600'000'000});
     std::ifstream input(path);
     if (!input) throw std::invalid_argument("could not open " + path);
+    trace.config.assign(feeds, thresholds);
     std::size_t line_no = 0;
     for (std::string line; std::getline(input, line); ) {
         ++line_no;
@@ -86,13 +86,13 @@ Trace read_trace(const std::string& path) {
         if (!(fields >> stamp)) continue;
         try {
             if (!(fields >> feed) || fields >> extra)
-                throw std::invalid_argument("expected timestamp_us followed by a feed ID or tick");
+                throw std::invalid_argument("expected timestamp followed by a feed ID or tick");
             const Time t = parse_unsigned(stamp);
             Id id = poll;
             if (feed != "tick") {
                 const auto value = parse_unsigned(feed);
                 if (value >= trace.config.size())
-                    throw std::invalid_argument("feed ID must be in [0,53]");
+                    throw std::invalid_argument("feed ID must be in [0," + std::to_string(feeds - 1) + "]");
                 id = static_cast<Id>(value);
             }
             if (!trace.operations.empty() && t < trace.operations.back().time)
@@ -113,6 +113,9 @@ int benchmark(int argc, char** argv) {
     Time seed = 20261122;
     unsigned repeats = 5;
     std::string selected, trace_path;
+    Id feeds = 54;
+    std::vector<Time> thresholds{45'000'000, 90'000'000, 180'000'000, 600'000'000};
+    bool custom_policy = false;
     for (int i = 1; i < argc; ++i) {
         const std::string flag(argv[i]);
         if (flag == "--list") {
@@ -120,20 +123,28 @@ int benchmark(int argc, char** argv) {
             return 0;
         }
         if (flag == "--help") {
-            std::cout << "pulsefold-bench [--seed N] [--repeats N] [--scenario NAME | --trace FILE] [--list]\n";
+            std::cout << "pulsefold-bench [--seed N] [--repeats N] [--scenario NAME | --trace FILE [--trace-policy FEEDS TTL[,TTL...]]] [--list]\n";
             return 0;
         }
         if (i + 1 == argc) throw std::invalid_argument("missing value for " + flag);
         std::string value(argv[++i]);
         if (flag == "--scenario") selected = value;
         else if (flag == "--trace") trace_path = value;
-        else if (flag == "--seed") seed = parse_unsigned(value);
+        else if (flag == "--trace-policy") {
+            feeds = arguments::feed_count(value);
+            if (i + 1 == argc) throw std::invalid_argument("missing TTL list for --trace-policy");
+            thresholds = arguments::thresholds(argv[++i]);
+            if (std::find(thresholds.begin(), thresholds.end(), 0) != thresholds.end())
+                throw std::invalid_argument("TTLs must be positive");
+            custom_policy = true;
+        } else if (flag == "--seed") seed = parse_unsigned(value);
         else if (flag == "--repeats") {
             const auto n = parse_unsigned(value);
             if (!n || n > 1000) throw std::invalid_argument("repeats must be in [1,1000]");
             repeats = static_cast<unsigned>(n);
         } else throw std::invalid_argument("unknown option " + flag);
     }
+    if (custom_policy && trace_path.empty()) throw std::invalid_argument("--trace-policy requires --trace");
     if (!selected.empty() && !trace_path.empty())
         throw std::invalid_argument("choose either --scenario or --trace");
     constexpr std::array<const char*, 5> names = {
@@ -173,7 +184,7 @@ int benchmark(int argc, char** argv) {
         }
     };
     if (!trace_path.empty()) {
-        measure("external-trace", read_trace(trace_path), "");
+        measure("external-trace", read_trace(trace_path, feeds, thresholds), "");
         return 0;
     }
     bool found = false;

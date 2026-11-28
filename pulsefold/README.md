@@ -104,6 +104,17 @@ Choose the grouped path when reader deadlines repeat and the next stage can hand
 
 Run `make build/benchmark build/scale`. Run `build/scale` for the billion-watch challenge, or `build/scale 16384 256 256` for the all-unique control. Run `build/benchmark --trace bench/data/intel-lab-4h.tsv --repeats 8` for sensor replay. The trace contains observed device timestamps. The monitor applies four experimental TTLs to those timestamps.
 
+On the release branch, use `--trace-policy FEEDS TTL[,TTL...]` with `--trace` to benchmark your own fleet. IDs must be in `0..FEEDS-1`. Enter positive TTLs in the timestamp unit. Each input row is `TIME FEED` or `TIME tick`, in nondecreasing time order. Allow at least 128 measured operations after the 10% warm-up.
+
+For example, restore the recorded motes' original IDs 1–54, leave ID 0 unused, and compare all five engines with 45- and 90-second deadlines:
+
+```sh
+awk '{print $1, $2+1}' bench/data/intel-lab-4h.tsv > motes-1-to-54.tsv
+build/benchmark --trace motes-1-to-54.tsv --trace-policy 55 45000000,90000000 --repeats 5
+```
+
+Each engine should report 4,471 stale and 4,470 fresh transitions over 9,482 measured observations. Record the trace policy with any shared CSV so others can reproduce the result.
+
 For an independent reproduction, include the CPU, compiler and flags, source revision, raw benchmark output and input provenance. The companion benchmark and trace files can also be used to test a challenger that emits equivalent transitions. [Results and commands](results/REPORT.md) · [Public discussion](https://huggingface.co/spaces/pgg-engineering/pulsefold/discussions)
 
 The release was measured on one machine. Independent reproductions and production integrations are welcome.
