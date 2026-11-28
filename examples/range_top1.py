@@ -61,26 +61,44 @@ def probe_possible(catalog_floor, archive_floor):
     return archive_floor is not None and (catalog_floor is None or catalog_floor < archive_floor)
 
 
-async def sqlite_first(paths, queries, *, catalog_floor=None, archive_floor=None, probe=True):
+async def _resume(first_page, reader):
+    # The outer shard context owns and closes the underlying reader even when
+    # a wrapper is never advanced or fusion cancels it before the second page.
+    yield first_page
+    if not first_page.done:
+        async for page in reader:
+            yield page
+
+
+async def sqlite_first(paths, queries, *, catalog_floor=None, archive_floor=None,
+                       probe=True, reuse_catalog=False):
     """Run the same unit-weight rankers on two disjoint, read-only SQLite files.
 
     Returns (ordered IDs, archive skipped). Cache a conservative archive ID
     floor with the index generation. If the probe is inconclusive, this
-    example repeats its catalog SQL using the regular paginated coordinator.
+    default implementation repeats its catalog SQL. With reuse_catalog=True,
+    the probe reads full-query pages and the coordinator resumes those cursors.
+    The two policies can have different SQLite sort costs.
     """
     queries = tuple(queries)
     if len(paths) != 2 or not queries:
         raise ValueError("expected two shard paths and at least one ranker")
-    if probe and probe_possible(catalog_floor, archive_floor):
+    eligible = probe and probe_possible(catalog_floor, archive_floor)
+    if eligible and not reuse_catalog:
         heads = await probe_catalog(paths[0], queries)
         first = certified_first([(doc, 1) for doc in heads], [(len(queries), archive_floor)])
         if first is not None:
             return [first], True
     async with AsyncExitStack() as stack:
-        sources = []
-        for path in paths:
-            readers = await stack.enter_async_context(sqlite_shard_pages(path, queries, progress_ops=4096))
-            sources.extend(readers)
+        catalog = await stack.enter_async_context(sqlite_shard_pages(paths[0], queries, progress_ops=4096))
+        if eligible and reuse_catalog:
+            pages = [await anext(reader) for reader in catalog]
+            heads = [(page.ids[0] if page.ids else None, 1) for page in pages]
+            first = certified_first(heads, [(len(queries), archive_floor)])
+            if first is not None:
+                return [first], True
+            catalog = [_resume(page, reader) for page, reader in zip(pages, catalog)]
+        archive = await stack.enter_async_context(sqlite_shard_pages(paths[1], queries, progress_ops=4096))
         groups = ["catalog"] * len(queries) + ["archive"] * len(queries)
-        result = await fuse_partitioned(sources, groups, 1)
+        result = await fuse_partitioned([*catalog, *archive], groups, 1)
     return list(result.ids), False

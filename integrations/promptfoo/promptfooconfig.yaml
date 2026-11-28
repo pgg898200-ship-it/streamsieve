@@ -1,0 +1,40 @@
+description: Exact top-one retrieval and page consumption via local MCP
+providers:
+  - id: mcp
+    config:
+      enabled: true
+      server:
+        name: rankfence
+        command: python
+        args: ['-m', 'rankfence.mcp']
+prompts:
+  - '{{call}}'
+defaultTest:
+  assert:
+    - type: javascript
+      value: |
+        const blocks = typeof output === 'string' ? JSON.parse(output) : output;
+        const r = JSON.parse(blocks[0].text);
+        return r.matches_exhaustive === true && r.receipt_valid === true
+          && JSON.stringify(r.ids) === JSON.stringify([context.vars.winner])
+          && r.ids_read_in_replay === context.vars.read
+          && r.ids_in_full_query === context.vars.total;
+tests:
+  - description: Agreement certifies after one page from each source
+    vars:
+      call: '{"tool":"rankfence_analyze","args":{"rankings":[["a","b"],["a","c"]],"k":1,"page_size":1}}'
+      winner: a
+      read: 2
+      total: 4
+  - description: Opposing rankings require the full lists and tie by ID
+    vars:
+      call: '{"tool":"rankfence_analyze","args":{"rankings":[["a","b"],["b","a"]],"k":1,"page_size":1}}'
+      winner: a
+      read: 4
+      total: 4
+  - description: Known shard ownership certifies an exact global winner
+    vars:
+      call: '{"tool":"rankfence_analyze","args":{"rankings":[["invoice","receipt"],["invoice","receipt"],["guide","manual"],["manual","guide"]],"source_groups":["billing","billing","docs","docs"],"k":1,"page_size":1}}'
+      winner: invoice
+      read: 4
+      total: 8
