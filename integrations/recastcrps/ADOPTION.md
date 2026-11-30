@@ -1,5 +1,19 @@
 # RecastCRPS adoption evidence
 
+## November 30, 2026
+
+| Signal | Verified |
+| --- | --- |
+| Unique independent integrating repositories | 0 found cumulatively |
+| Third-party reproductions, citations and integration requests | 0 found in each category |
+| Owned practitioner example | [Missing-member replay](replay/README.md#score-cycles-with-missing-members), checked on 195 nonempty cycles |
+| Project checks | Anonymous wheel install, native and Python tests, three native comparator suites, scoringrules and latency |
+| Parent repository stars / forks | 0 / 0 |
+| Space likes | 0 |
+| Downloads and bot traffic | No verified counts available |
+
+GitHub repository and README searches found the publishing repository. The two external code matches were unrelated identifiers containing forecastCRPS. Requirements and pyproject searches found no reference. Indexed commits and issues were on the owned repository. Public web and Crossref searches found no independent reference, and the Space had no discussion threads.
+
 ## November 28, 2026
 
 | Signal | Verified |
