@@ -50,6 +50,10 @@ With shard retirement enabled, the coordinator read **61.84% fewer IDs** than th
 
 The RankFence implementation also supports unpartitioned streams, membership-only proofs and an independent receipt verifier. RankSeal supports weighted inputs and a two-source hindsight benchmark. For mutable rankings with replacements and withdrawals, see the PGG RankPatch project. Stable ranked pages are required here.
 
+## Show a file-search preview while a slower retriever runs
+
+Run `python examples/progressive_file_search.py` from the release checkout. The [three executable cases](examples/progressive_file_search.py) model the preview, deadline and completion states requested in [FileForce/files#4](https://github.com/FileForce/files/issues/4). The lexical order is `a, b, c` and the semantic order is `b, c, a`. The UI can show `a` immediately. After two IDs from each source, `ordered()` certifies `b`. If the semantic source misses its deadline, keep the preview provisional. If it finishes with an empty list, the completed lexical ranking wins.
+
 ## Use live retrieval cursors
 
 ```python
