@@ -36,8 +36,7 @@ async def fence(paths, catalog, archive, defer=False):
         return list(result.ids), not archive_started
 
 
-async def measure(data, root):
-    paths, claims = load(data, root)
+async def measure_cases(paths, claims):
     rng = random.Random(1130)
     cases = [(size, claim) for size in (1, 2) for claim in claims]
     rng.shuffle(cases)
@@ -68,6 +67,10 @@ async def measure(data, root):
                 raise AssertionError((size, claim["id"], backend, depth, ids, expected))
             writer.writerow([size, claim["id"], order, backend, depth, int(skipped),
                              round(ms, 5), ids[0] if ids else ""])
+
+
+async def measure(data, root):
+    await measure_cases(*load(data, root))
 
 
 if __name__ == "__main__":
