@@ -199,8 +199,11 @@ int benchmark(int argc, char** argv) {
 } // namespace
 
 int main(int argc, char** argv) {
-    try { return benchmark(argc, argv); }
-    catch (const std::exception& error) {
+    try {
+        const int status = benchmark(argc, argv);
+        if (!std::cout.flush()) throw std::runtime_error("benchmark output write failed");
+        return status;
+    } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';
         return EXIT_FAILURE;
     }

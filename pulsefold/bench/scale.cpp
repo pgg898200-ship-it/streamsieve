@@ -181,6 +181,9 @@ int run(int argc, char** argv) {
 } // namespace
 
 int main(int argc, char** argv) {
-    try { return run(argc, argv); }
-    catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
+    try {
+        const int status = run(argc, argv);
+        if (!std::cout.flush()) throw std::runtime_error("benchmark output write failed");
+        return status;
+    } catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
 }

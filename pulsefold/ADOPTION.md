@@ -106,3 +106,18 @@ Two records warranted source-level attribution:
 | [November 23 monitoring digest](https://github.com/Othman-Benbrahim/metac-bot-template/issues/203) | A GitHub Actions bot ranked eproc first, StreamSieve second and Cloture ninth by keyword. All three references belong to one external repository and one digest. The issue had zero comments or reactions and supplied no importing code, installed version or execution record. Counted as automated discovery only. |
 
 The [ten public PGG repositories](https://api.github.com/users/pgg898200-ship-it/repos?per_page=100) each showed zero stars and forks. The [portfolio issue and PR search excluding PGG](https://api.github.com/search/issues?q=user%3Apgg898200-ship-it+-author%3Apgg898200-ship-it+is%3Apublic) returned no items. Other active programs reported publisher-run replays and anonymous downloads. No attributable new consumer justified reallocating work or duplicating their benchmarks.
+
+## December 1, 2026 • Pulsefold 0.1.0
+
+No new independent consuming repository, owner, benchmark reproduction or user-filed issue was verified. Cumulative verified counts remain zero in all four categories. Exact indexed code searches for the header, monitor class, live CLI, release hostname and Space ID returned no candidates. The [repository search including forks](https://api.github.com/search/repositories?q=pulsefold+fork%3Atrue) returned the three previously excluded namesakes, and the recent [debugger issue](https://github.com/copyleftdev/canary-article/issues/3) still concerned the other Rust project. Private and unindexed use remains unknown.
+
+The [adapter PR](https://github.com/pgg898200-ship-it/streamsieve/pull/1) remained open with no comments or reviews. The [fork list](https://api.github.com/repos/pgg898200-ship-it/streamsieve/forks) and [Space discussions](https://huggingface.co/api/spaces/pgg-engineering/pulsefold/discussions) were empty. The Space showed zero likes. All [ten public PGG repositories](https://api.github.com/users/pgg898200-ship-it/repos?per_page=100) showed zero stars and forks, and the [external-author issue/PR search](https://api.github.com/search/issues?q=user%3Apgg898200-ship-it+-author%3Apgg898200-ship-it+is%3Apublic) returned no records. Other product programs reported publisher-run benchmarks and anonymous downloads. No new attributable consumer justified a pivot.
+
+**Benchmark output failure.** At [the previous branch revision](https://github.com/pgg898200-ship-it/streamsieve/tree/25bbbe0972e8b0c0848c3377a7a3733d7a969949/pulsefold/bench), all three benchmark executables exited successfully when Linux rejected their CSV or JSON output. On the corrected release branch, each prints a write error to stderr and exits with status 1. PGG verified this by redirecting each command below to `/dev/full`, then rerunning with a writable destination. Both five-engine CSVs retained their counts and digests, and the scale JSON retained its verified transition totals. The original [0.1.0 ZIP](https://pulsefold.tancurl3.chatgpt.site/release.json) matched its published checksum. This is a first-party reliability check.
+
+```sh
+make build/benchmark build/grouped build/scale
+build/benchmark --trace bench/data/intel-lab-4h.tsv --repeats 1
+build/grouped --scenario rotating-outages --repeats 1
+build/scale 4096 128 8
+```
