@@ -1,5 +1,39 @@
 # RankFence
 
+**Stop fetching search results when the next page can’t change the winners.** RankFence merges paged rankings with reciprocal rank fusion (RRF). Put it between your keyword and vector retrievers and the component that consumes their top results, such as a reranker or a RAG context builder. It returns the exact ordered document IDs and closes cursors it no longer needs.
+
+[Try a query in your browser](https://rankfence-pgg.tancurl3.chatgpt.site/workbench.html) · [Connect live cursors](#use-live-retrieval-cursors) · [Call from an MCP client](#let-an-agent-measure-its-own-workload)
+
+## Check the catalog before opening an archive
+
+Two SQLite catalog rankers may agree strongly enough to settle a search before the archive receives a request. Try the [prefix probe](examples/prefix_probe.py) with Python 3.10+ from this checkout. The adapter uses the stable 0.1.0 wheel linked below.
+
+```python
+import asyncio
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from examples.prefix_probe import catalog_probe
+
+with TemporaryDirectory() as tmp:
+    path = Path(tmp) / "catalog.db"
+    with closing(sqlite3.connect(path)) as db:
+        db.execute("CREATE TABLE docs(id TEXT PRIMARY KEY, title_rank INT, body_rank INT)")
+        db.executemany("INSERT INTO docs VALUES (?, ?, ?)", [("a", 1, 2), ("b", 2, 1), ("c", 3, 3)])
+        db.commit()
+    queries = [("SELECT id FROM docs ORDER BY title_rank, id", ()),
+               ("SELECT id FROM docs ORDER BY body_rank, id", ())]
+    for depth in (1, 2):
+        winner = asyncio.run(catalog_probe(path, queries, archive_rankers=1, depth=depth))
+        print(depth, winner)
+```
+
+This prints `1 None` and `2 a`. One row per ranker leaves the answer open. Two rows settle the tie by document ID. On `None`, run your full query against the same snapshot. The archive must have disjoint IDs, and every ranker must use the same unit-weight reciprocal-rank formula with constant 60.
+
+On 300 SciFact claims, an eight-row limit certified 300 winners with two catalog rankers and one archive ranker. With two rankers on each side, the adapter skipped the probe on all 300 claims. [SQL contract, paired timings and reproduction](results/scifact-prefix-v1.md)
+
 ## Preview delayed shard startup in Python 0.2.0a1
 
 [Download the prerelease wheel and its checksum](releases/deferred-0.2.0a1). With this wheel, a query can wait for the first catalog pages before opening the archive:
@@ -13,10 +47,6 @@ result = await fuse_partitioned(
 
 On SciFact this avoided all 300 archive opens with two catalog rankers and one archive ranker. Giving both shards two rankers improved cited-paper hits and eliminated the startup savings. [Read the paired measurements and reproduce both layouts](results/scifact-defer-v1.md).
 
-
-**Stop fetching search results when the next page can’t change the winners.** RankFence merges paged rankings with reciprocal rank fusion (RRF). Put it between your keyword and vector retrievers and the component that consumes their top results, such as a reranker or a RAG context builder. It returns the exact ordered document IDs and closes cursors it no longer needs.
-
-[Try a query in your browser](https://rankfence-pgg.tancurl3.chatgpt.site/workbench.html) · [Connect live cursors](#use-live-retrieval-cursors) · [Call from an MCP client](#let-an-agent-measure-its-own-workload)
 
 ## Try one query
 

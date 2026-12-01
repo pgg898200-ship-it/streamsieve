@@ -24,6 +24,6 @@ async def catalog_probe(path, queries, archive_rankers, *, depth=8):
         for i, reader in enumerate(pages):
             page = await anext(reader)
             # A full limited result may have an unseen suffix in the original query.
-            fence.push(i, page.ids, done=len(page.ids) < depth)
+            fence.push(i, page.ids, done=page.done)
     answer = fence.ordered()
     return answer[0] if answer else None
