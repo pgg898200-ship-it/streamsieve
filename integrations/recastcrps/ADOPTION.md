@@ -1,5 +1,19 @@
 # RecastCRPS adoption evidence
 
+## December 1, 2026
+
+| Signal | Verified |
+| --- | --- |
+| Unique independent integrating repositories | 0 found cumulatively |
+| Independent reproductions, citations and integration requests | 0 found in each category |
+| PGG-owned verification | [Partial-panel replay](replay/README.md#score-cycles-with-missing-members), including 262 active withdrawals and 48 inactive slot results |
+| Project benchmark runs | Native comparator suites, scoringrules baselines and individual-call latency |
+| Parent repository stars / forks | 0 / 0 |
+| Space likes | 0 |
+| Downloads and bot traffic | No verified counts available |
+
+GitHub repository, README, commit and issue searches identified owner activity. The two external code matches contained unrelated longer identifiers. Requirements and pyproject searches yielded no external references. Crossref returned zero bibliographic hits, the public web search found no third-party reproduction, and the Space had no discussion threads.
+
 ## November 30, 2026
 
 | Signal | Verified |

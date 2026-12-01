@@ -16,6 +16,20 @@ def pairwise_score(winds, observed):
     return (n * distances - spread) / (n * n)
 
 
+def check_omissions(panel, reported, observed):
+    omissions = panel.leave_one_out(observed)
+    for slot, member in enumerate(MEMBERS):
+        score = omissions[slot]
+        if slot not in reported or len(reported) == 1:
+            if score is not None:
+                raise AssertionError((member, score, "expected None"))
+        else:
+            survivors = [wind for i, wind in reported.items() if i != slot]
+            expected = pairwise_score(survivors, observed)
+            if not isclose(score, expected, rel_tol=0, abs_tol=1e-10):
+                raise AssertionError((member, score, expected))
+
+
 def replay(storm):
     cycles = []
     for suffix in ("", "_partial"):
@@ -23,7 +37,7 @@ def replay(storm):
         with path.open(newline="") as data:
             cycles.extend(csv.DictReader(data))
     cycles.sort(key=lambda row: (row["target_utc"], row["init_utc"]))
-    partial = withdrawals = affected = 0
+    partial = withdrawals = affected = held_out = inactive = 0
     largest_change = 0.0
     for _, rows in groupby(cycles, key=lambda row: row["target_utc"]):
         panel = Ensemble(range(256), slots=len(MEMBERS))
@@ -42,13 +56,19 @@ def replay(storm):
             expected = pairwise_score(list(reported.values()), observed)
             if not isclose(score, expected, rel_tol=0, abs_tol=1e-10):
                 raise AssertionError((storm, row["target_utc"], row["init_utc"], score, expected))
-            partial += len(reported) < len(MEMBERS)
+            if len(reported) < len(MEMBERS):
+                partial += 1
+                check_omissions(panel, reported, observed)
+                if len(reported) > 1:
+                    held_out += len(reported)
+                inactive += len(MEMBERS) - len(reported)
             withdrawals += len(removed)
             last_seen.update(reported)
             if len(last_seen) > len(reported):
                 affected += 1
                 stale_score = pairwise_score(list(last_seen.values()), observed)
                 largest_change = max(largest_change, abs(score - stale_score))
+    print(f"{storm}: {held_out} active withdrawals and {inactive} inactive slots checked on partial cycles")
     print(f"{storm}: {len(cycles)} cycles, {partial} partial, {withdrawals} slot removals; "
           f"carry-forward adds stale members in {affected} cycles, "
           f"max absolute CRPS difference {largest_change:.6f} kn")
