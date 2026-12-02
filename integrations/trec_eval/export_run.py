@@ -47,7 +47,12 @@ if __name__ == "__main__":
     parser.add_argument("new_directory", type=Path)
     parser.add_argument("--archive-rankers", choices=["1", "2"], default="1")
     parser.add_argument("--fallback", choices=["fence", "seal", "deferred"], default="fence")
-    parser.add_argument("--depth", choices=["0", "1", "8"], default="8")
+    parser.add_argument("--depth", choices=["0", "1", "8"],
+                        help="probe depth (default: 0 for deferred, 8 for fence or seal)")
     args = parser.parse_args()
+    if args.depth is None:
+        args.depth = "0" if args.fallback == "deferred" else "8"
+    elif args.fallback == "deferred" and args.depth != "0":
+        parser.error("the deferred configuration uses --depth 0")
     export(args.observations, args.beir_qrels, args.new_directory,
            args.archive_rankers, args.fallback, args.depth)

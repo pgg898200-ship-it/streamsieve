@@ -34,6 +34,8 @@ This prints `1 None` and `2 a`. One row per ranker leaves the answer open. Two r
 
 On 300 SciFact claims, an eight-row limit certified 300 winners with two catalog rankers and one archive ranker. With two rankers on each side, the adapter skipped the probe on all 300 claims. [SQL contract, paired timings and reproduction](results/scifact-prefix-v1.md)
 
+On the [NFCorpus test split](results/nfcorpus-prefix-v1.md), the same eight-row probe skipped the archive on 256 of 323 queries with two catalog rankers and one archive ranker. Adding a second archive ranker raised relevant first results from 88 to 109 and eliminated the skips. Use the [trec_eval exporter](integrations/trec_eval/export_run.py) to score each layout, including the 26 queries with no result.
+
 ## Preview delayed shard startup in Python 0.2.0a1
 
 [Download the prerelease wheel and its checksum](releases/deferred-0.2.0a1). With this wheel, a query can wait for the first catalog pages before opening the archive:

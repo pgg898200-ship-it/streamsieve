@@ -32,6 +32,13 @@ trec_eval -c -m num_q -m P.1 -m ndcg_cut.1 run-one/qrels.txt run-one/run.txt
 trec_eval -c -m num_q -m P.1 -m ndcg_cut.1 run-two/qrels.txt run-two/run.txt
 ```
 
+To score deferred RankFence, select `--fallback deferred`. It uses depth zero. For `fence` and `seal`, the default is the eight-row probe. Use `--depth 0` to score either eager coordinator.
+
+```sh
+python integrations/trec_eval/export_run.py local.tsv test.tsv run-deferred --fallback deferred
+trec_eval -c -m num_q -m P.1 -m ndcg_cut.1 run-deferred/qrels.txt run-deferred/run.txt
+```
+
 PGG built and ran [NIST trec_eval at the tested revision](https://github.com/usnistgov/trec_eval/tree/635f790e7caa3fbf441b3239acd0bb659977c966). It scored all 323 topics for each layout. Precision@1 was 0.2724 and 0.3375 respectively, and nDCG@1 was 0.2632 and 0.3266. This top-one interface does not evaluate deeper retrieval. The public dataset and external evaluation software supply independent inputs. PGG operated the experiment. [4,522 observations](nfcorpus-prefix-v1.tsv) · [BEIR dataset](https://huggingface.co/datasets/BeIR/nfcorpus) · [Field reports for independent runs](https://github.com/pgg898200-ship-it/streamsieve/issues/5)
 
 ## Adoption evidence checked December 1, 2026
