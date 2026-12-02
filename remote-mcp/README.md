@@ -62,7 +62,7 @@ To check retrieval quality before changing how many archive rankers you query, s
 From an empty directory with Python 3.10+, curl, unzip and [trec_eval](https://github.com/usnistgov/trec_eval/tree/635f790e7caa3fbf441b3239acd0bb659977c966) on your path:
 
 ```sh
-src=https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/6b61fca5c57ba2fcdcaa7d3ba55f7a2730878f64
+src=https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/0184c91b998d014abc9cb136c79746e478b5c62a
 curl -fsSL "$src/integrations/trec_eval/export_run.py" -o export_run.py
 curl -fsSL "$src/results/nfcorpus-prefix-v1.tsv" -o observations.tsv
 curl -fsSL https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip -o nfcorpus.zip
@@ -78,4 +78,4 @@ done
 | 1 | 88/323 | 0.2724 | 0.2632 | 256/323 |
 | 2 | 109/323 | 0.3375 | 0.3266 | 0/323 |
 
-Adding the second archive ranker gained a relevant first result on 30 queries and lost one on 9. The comparison measures top-one quality on this split. To measure runtime on your own machine, [rebuild the SQLite indexes and replay the benchmark](https://github.com/pgg898200-ship-it/streamsieve/blob/6b61fca5c57ba2fcdcaa7d3ba55f7a2730878f64/results/nfcorpus-prefix-v1.md#reproduce-the-benchmark-and-score-retrieval-relevance).
+Adding the second archive ranker gained a relevant first result on 30 queries and lost one on 9. The comparison measures top-one quality on this split. To measure runtime on your own machine, [rebuild the SQLite indexes and replay the benchmark](https://github.com/pgg898200-ship-it/streamsieve/blob/0184c91b998d014abc9cb136c79746e478b5c62a/results/nfcorpus-prefix-v1.md#reproduce-the-benchmark-and-score-retrieval-relevance).
