@@ -30,10 +30,16 @@ def product_row(product, descriptions):
     claim = escape(' '.join(product['lines']))
     demo, source = (escape(product[k], quote=True) for k in ('demo', 'source'))
     action = demo_label(product['demo'])
+    workflow_link = ''
+    if 'workflow' in product:
+        workflow = product['workflow']
+        label = escape(workflow['label'])
+        url = escape(workflow['url'], quote=True)
+        workflow_link = f'<a href="{url}" aria-label="{name} — {label}">{label}</a>'
     return f'''<li class="entry" id="{slug}"><article aria-labelledby="name-{slug}">
   <div class="glyph">{mark(slug, descriptions[slug])}</div>
   <div class="entry-copy"><h4 id="name-{slug}"><a href="{source}">{name}</a></h4><p>{claim}</p>
-  <div class="links"><a href="{demo}" aria-label="{name} — {action}">{action}</a><a href="{source}" aria-label="{name} source">Source</a></div></div>
+  <div class="links"><a href="{demo}" aria-label="{name} — {action}">{action}</a>{workflow_link}<a href="{source}" aria-label="{name} source">Source</a></div></div>
 </article></li>'''
 
 

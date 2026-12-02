@@ -12,7 +12,7 @@ Choose a tool by the operation you need. Each product has editable vector artwor
 | --- | --- | --- |
 | [RankPatch](https://github.com/pgg898200-ship-it/rankpatch) | Replace one ranked list. Read the revised top k. | [Example](https://huggingface.co/spaces/pgg-engineering/rankpatch) · [Artwork](motifs/rankpatch.svg) |
 | [RankSeal](https://huggingface.co/spaces/pgg-engineering/rankseal/tree/main) | Prove the ordered top k while results arrive in pages. | [Example](https://huggingface.co/spaces/pgg-engineering/rankseal) · [Artwork](motifs/rankseal.svg) |
-| [RankFence](https://github.com/pgg898200-ship-it/streamsieve/tree/rankfence-mcp-0.1.0) | Use a shard map to stop rank fusion once the top k is settled. | [Example](https://rankfence-pgg.tancurl3.chatgpt.site/workbench.html) · [Artwork](motifs/rankfence.svg) |
+| [RankFence](https://github.com/pgg898200-ship-it/streamsieve/tree/rankfence-mcp-0.1.0) | Use a shard map to stop rank fusion once the top k is settled. | [Example](https://pgg-engineering-rankfence.static.hf.space/workbench.html) · [Artwork](motifs/rankfence.svg) |
 
 ## LLM serving and workflow latency
 
@@ -21,7 +21,7 @@ Choose a tool by the operation you need. Each product has editable vector artwor
 | Product | What it does | Links |
 | --- | --- | --- |
 | [CachePin](https://github.com/pgg898200-ship-it/cachepin) | Build reusable prompt prefixes and choose cache breakpoints. | [Example](https://pgg898200-ship-it.github.io/cachepin/) · [Artwork](motifs/cachepin.svg) |
-| [Prefix Atlas](https://github.com/pgg898200-ship-it/cachepin/tree/main/tools/prefix-atlas) | Size a prefix cache for a target hit rate on a recorded serving trace. | [Example](https://huggingface.co/spaces/pgg-engineering/prefix-atlas) · [Artwork](motifs/prefix-atlas.svg) |
+| [Prefix Atlas](https://github.com/pgg898200-ship-it/cachepin/tree/main/tools/prefix-atlas) | Size a prefix cache for a target hit rate on a recorded serving trace. | [Example](https://pgg898200-ship-it.github.io/cachepin/prefix-atlas/) · [Artwork](motifs/prefix-atlas.svg) |
 | [Cutstream](https://github.com/pgg898200-ship-it/cachepin/tree/main/cutstream) | Catch stop strings that cross response chunks. | [Example](https://github.com/pgg898200-ship-it/cachepin/blob/main/cutstream/examples/gateway.py) · [Artwork](motifs/cutstream.svg) |
 | [EventFold](https://github.com/pgg898200-ship-it/backfold/tree/eventfold-v0.1/companions/eventfold) | Send each SSE frame as edits to its predecessor. Restore the exact bytes. | [Example](https://huggingface.co/spaces/pgg-engineering/eventfold) · [Artwork](motifs/eventfold.svg) |
 | [Racecurve](https://github.com/pgg898200-ship-it/cachepin/tree/racecurve) | Test a backup request delay against paired latency traces. | [Example](https://huggingface.co/spaces/pgg-engineering/racecurve) · [Artwork](motifs/racecurve.svg) |
@@ -37,7 +37,7 @@ Choose a tool by the operation you need. Each product has editable vector artwor
 | [Tailstate](https://github.com/pgg898200-ship-it/streamsieve/tree/afterkey-tailstate-0.1.0/afterkey/companions/tailstate) | Page through changed keys after a worker reconnects. | [Example](https://github.com/pgg898200-ship-it/streamsieve/blob/afterkey-tailstate-0.1.0/afterkey/companions/tailstate/examples/reconnect.py) · [Artwork](motifs/tailstate.svg) |
 | [SinceKit](https://huggingface.co/spaces/pgg-engineering/sincekit/tree/main) | Prepare one changed-key array for readers at different revisions. | [Example](https://huggingface.co/spaces/pgg-engineering/sincekit) · [Artwork](motifs/sincekit.svg) |
 | [Guardshift](https://github.com/pgg898200-ship-it/chronosieve/tree/releases/guardshift/guardshift) | Find the conditions that turned on or off after a batch of updates. | [Example](https://huggingface.co/spaces/pgg-engineering/guardshift) · [Artwork](motifs/guardshift.svg) |
-| [KthWake](https://github.com/pgg898200-ship-it/chronosieve/tree/releases/kthwake-0.1.0/companions/kthwake) | Report when an event count crosses a threshold inside a sliding time window. | [Example](https://pgg-kthwake.tancurl3.chatgpt.site/) · [Artwork](motifs/kthwake.svg) |
+| [KthWake](https://github.com/pgg898200-ship-it/chronosieve/tree/releases/kthwake-0.1.0/companions/kthwake) | Report when an event count crosses a threshold inside a sliding time window. | [Example](https://pgg-engineering-kthwake.static.hf.space/) · [Artwork](motifs/kthwake.svg) |
 | [Pulsefold](https://github.com/pgg898200-ship-it/streamsieve/tree/pulsefold-v0.1.0/pulsefold) | Detect stale heartbeats for readers with different deadlines. | [Example](https://huggingface.co/spaces/pgg-engineering/pulsefold) · [Artwork](motifs/pulsefold.svg) |
 | [EdgeChime](https://github.com/pgg898200-ship-it/streamsieve/tree/main/edgechime) | Find which rectangular zones a moving point just entered or left. | [Example](https://huggingface.co/spaces/pgg-engineering/edgechime) · [Artwork](motifs/edgechime.svg) |
 

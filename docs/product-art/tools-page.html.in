@@ -6,6 +6,7 @@
 <title>PGG Engineering · Tool index</title>
 <meta name="description" content="Choose a PGG Engineering tool for search, inference, state replication, telemetry or evaluation. Browse practical examples and source code.">
 <link rel="canonical" href="https://pgg898200-ship-it.github.io/cachepin/tools/">
+<link rel="alternate" type="application/atom+xml" title="PGG Engineering release notes" href="../releases.atom">
 <meta property="og:title" content="PGG Engineering · Tool index">
 <meta property="og:description" content="$count engineering tools. Find a task, try an example and inspect the source.">
 <meta property="og:type" content="website">

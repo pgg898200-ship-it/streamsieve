@@ -6,7 +6,7 @@ How many ranked results does your search service need to read before the top res
 
 ## Replay one search with and without a shard map
 
-Connect a Streamable HTTP MCP client to `https://rankfence-tools-pgg.tancurl3.chatgpt.site/rpc` and call `rankfence_analyze` with the JSON below. You can also paste it into the [browser workbench](https://rankfence-pgg.tancurl3.chatgpt.site/workbench.html).
+Connect a Streamable HTTP MCP client to `https://rankfence-tools-pgg.tancurl3.chatgpt.site/rpc` and call `rankfence_analyze` with the JSON below. You can also paste it into the [browser workbench](https://pgg-engineering-rankfence.static.hf.space/workbench.html).
 
 A billing index and a documentation index each return a keyword ranking and a vector ranking. The two indexes own different documents. The source groups tell RankFence which lists can contain the same ID.
 
@@ -54,3 +54,28 @@ For live queries, run the Python coordinator beside your retrievers. It can clos
 [Connect cancellable SQLite shard cursors](https://github.com/pgg898200-ship-it/streamsieve/blob/5d0d61157c7047aac41598f8337ed1ad3da5da51/results/sqlite-interrupt-v1.md) with the Python adapter. The paired benchmark includes interruption of a running FTS5 query, a required archive read and an empty result.
 
 [Try deferred shard startup in the Python 0.2.0a1 preview](https://github.com/pgg898200-ship-it/streamsieve/tree/dcf5a22e9c00870a5edd255757df7d3571061f58). The SciFact reproduction includes 300 queries, a shard-local RankSeal comparison, and cited-paper hit counts for both ranking layouts.
+
+## Score the published NFCorpus runs
+
+To check retrieval quality before changing how many archive rankers you query, score the published top results using NIST’s `trec_eval`. The input contains all 323 judged NFCorpus test queries. Both configurations returned a document on 297. Use `-c` to keep the 26 empty results in the denominator. Omitting it raises the one-ranker P@1 from 0.2724 to 0.2963 by dropping those queries.
+
+From an empty directory with Python 3.10+, curl, unzip and [trec_eval](https://github.com/usnistgov/trec_eval/tree/635f790e7caa3fbf441b3239acd0bb659977c966) on your path:
+
+```sh
+src=https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/6b61fca5c57ba2fcdcaa7d3ba55f7a2730878f64
+curl -fsSL "$src/integrations/trec_eval/export_run.py" -o export_run.py
+curl -fsSL "$src/results/nfcorpus-prefix-v1.tsv" -o observations.tsv
+curl -fsSL https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip -o nfcorpus.zip
+unzip -p nfcorpus.zip nfcorpus/qrels/test.tsv > test.tsv
+for n in 1 2; do
+  python3 export_run.py observations.tsv test.tsv "run-$n" --archive-rankers "$n"
+  trec_eval -c -m num_q -m P.1 -m ndcg_cut.1 "run-$n/qrels.txt" "run-$n/run.txt"
+done
+```
+
+| Archive rankers | Judged relevant first results | P@1 | nDCG@1 | Archive queries skipped by the eight-row probe |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 88/323 | 0.2724 | 0.2632 | 256/323 |
+| 2 | 109/323 | 0.3375 | 0.3266 | 0/323 |
+
+Adding the second archive ranker gained a relevant first result on 30 queries and lost one on 9. The comparison measures top-one quality on this split. To measure runtime on your own machine, [rebuild the SQLite indexes and replay the benchmark](https://github.com/pgg898200-ship-it/streamsieve/blob/6b61fca5c57ba2fcdcaa7d3ba55f7a2730878f64/results/nfcorpus-prefix-v1.md#reproduce-the-benchmark-and-score-retrieval-relevance).
