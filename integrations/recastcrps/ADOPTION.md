@@ -1,5 +1,18 @@
 # RecastCRPS adoption evidence
 
+## December 2, 2026
+
+| Signal | Verified |
+| --- | --- |
+| Unique independent repositories integrating RecastCRPS | 0 found cumulatively |
+| Third-party reproductions, citations and genuine integration requests | 0 found in each category |
+| Owned examples and benchmark runs | Partial-cycle replay and package verification by PGG |
+| Parent repository stars / forks | 0 / 0 |
+| Hugging Face Space likes / discussion threads | 0 / 0 |
+| Downloads and bot traffic | No verified counts available |
+
+Public GitHub code searches outside the owner account returned two unrelated substring matches. Neither requirements files nor pyproject manifests showed a dependency. Repository, commit and issue searches identified owner activity. Crossref and the public web search found no independent references. Repeated verification by PGG contributes no downstream repository to this count.
+
 ## December 1, 2026
 
 | Signal | Verified |
