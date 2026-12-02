@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 338" width="360" height="338" role="img" aria-labelledby="title desc">
+  <title id="title">Adding a second archive ranker on NFCorpus</title>
+  <desc id="desc">Two catalog rankers and an eight-row probe, on the same 323 queries. One archive ranker skipped 256 archive queries and returned a relevant first result on 88. Two archive rankers skipped zero and returned a relevant first result on 109. Comparing each query, 30 gained a relevant first result and nine lost one.</desc>
+  <style>
+    text { font-family: "Instrument Sans", Arial, sans-serif; fill: #141619 }
+    .title { font-size: 20px; font-weight: 600 }
+    .label { font-size: 15px; font-weight: 600 }
+    .note { font-size: 13px }
+    .value { font: 15px "IBM Plex Mono", monospace; text-anchor: end }
+    .track { stroke: #DADDE1; stroke-width: 2 }
+    .bar { fill: #141619 }
+    .selected { fill: #315BFF }
+    @media (prefers-reduced-motion: no-preference) {
+      .gain { transform-box: fill-box; transform-origin: left center; animation: gain 700ms ease-out 1 }
+      @keyframes gain { from { transform: scaleX(.80733945) } to { transform: scaleX(1) } }
+    }
+  </style>
+
+  <rect width="360" height="338" fill="#FAFAFA"/>
+  <text class="title" x="16" y="31">Adding an archive ranker</text>
+  <text class="note" x="16" y="54">NFCorpus · 323 queries · two catalog rankers</text>
+  <text class="note" x="16" y="74">Eight rows per catalog ranking</text>
+  <path d="M16 89H344" stroke="#DADDE1"/>
+
+  <!-- Each track represents 323 queries across 182 units. -->
+  <text class="label" x="16" y="115">Queries that skipped the archive</text>
+  <text class="note" x="16" y="142">1 archive ranker</text>
+  <path class="track" d="M128 137H310"/>
+  <rect class="bar" x="128" y="133" width="144.248" height="8"/>
+  <text class="value" x="344" y="142">256</text>
+  <text class="note" x="16" y="169">2 archive rankers</text>
+  <path class="track" d="M128 164H310"/>
+  <path d="M128 159v10" stroke="#141619" stroke-width="2"/>
+  <text class="value" x="344" y="169">0</text>
+
+  <text class="label" x="16" y="209">Queries with a relevant first result</text>
+  <text class="note" x="16" y="236">1 archive ranker</text>
+  <path class="track" d="M128 231H310"/>
+  <rect class="bar" x="128" y="227" width="49.585" height="8"/>
+  <text class="value" x="344" y="236">88</text>
+  <text class="note" x="16" y="263">2 archive rankers</text>
+  <path class="track" d="M128 258H310"/>
+  <rect class="selected gain" x="128" y="254" width="61.418" height="8"/>
+  <text class="value selected" x="344" y="263">109</text>
+
+  <path d="M16 283H344" stroke="#DADDE1"/>
+  <text class="note" x="16" y="306">With the second archive ranker, 30 queries gained</text>
+  <text class="note" x="16" y="325">a relevant first result and 9 lost one.</text>
+</svg>

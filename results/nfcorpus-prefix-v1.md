@@ -14,6 +14,8 @@ December 1, 2026. On all 323 NFCorpus test queries, RankFence's eight-row SQLite
 
 The eight-row probe needed fallback on 67 queries, including 26 with no matching document on either shard. Its p95 difference from eager RankFence was −1.41 ms (95% paired query-bootstrap interval −1.92 to −0.50). Relative to deferred RankFence it was +0.22 ms (−0.46 to +0.79). Relative to eager RankSeal it was +0.59 ms (+0.26 to +1.17). Intervals resample 323 matched query IDs with replacement 2,000 times, using seed 1201 and nearest-rank percentiles. One host and one warmed observation per query and method limit inference about timing variability.
 
+![On the same 323 NFCorpus queries, adding a second archive ranker reduced archive skips from 256 to zero and increased relevant first results from 88 to 109. Thirty queries gained a relevant first result and nine lost one.](nfcorpus-prefix-v1.svg)
+
 ## Reproduce the benchmark and score retrieval relevance
 
 The [runner](../benchmarks/nfcorpus_prefix_v1.py) verifies the archive SHA-256 and selects the complete test split by query ID. SQLite FTS5 indexes contain 469 catalog and 3,164 archive documents, assigned by CRC32 of ID modulo eight. Tokenization, BM25 title/body weights, SQL limits, shard ownership assumptions and method shuffling follow the [SciFact experiment](scifact-prefix-v1.md). Each case warms the filesystem cache with exhaustive rational RRF before timing seven methods in shuffled order. p95 is the 307th sorted response time. The one-client timer includes query startup, SQL, proof, fallback and worker cleanup. Index creation and network time are excluded. Python 3.12.16, SQLite 3.53.1, x86-64.
