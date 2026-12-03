@@ -8,10 +8,10 @@ This stateless HTTP worker exposes one read-only tool, `rankfence_analyze`. Give
 | Tool input | Contract |
 |---|---|
 | `rankings` | One to 32 ranked lists of string IDs, with unique IDs within each list. Up to 512 IDs per list and 2,048 occurrences per request. |
-| `k` | Integer from 1 through 100. |
-| `page_size` | Simulated page length from 1 through 256. Defaults to 8. |
-| `c` | RRF constant from 0 through 1,024. Defaults to 60. |
-| `source_groups` | Optional, one string per list. IDs may overlap only among lists in the same group. |
+| `k` | Maximum number of fused document IDs to return, highest score first. Choose 1 through 100. |
+| `page_size` | IDs read from each unfinished list per simulated round, from 1 through 256. Defaults to 8. Use 1 to check each rank. |
+| `c` | RRF constant from 0 through 1,024, default 60. An ID at one-based rank `r` contributes `1 / (c + r)` to its score. |
+| `source_groups` | Optional, one string per list. IDs may overlap only among lists in the same group. Omit this field when disjoint ownership is unknown. |
 
 For example, use these arguments to test two retrievers whose first result agrees.
 
