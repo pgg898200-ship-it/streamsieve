@@ -96,7 +96,11 @@
         "Test a backup request",
         "delay against paired",
         "latency traces."
-      ]
+      ],
+      "workflow": {
+        "label": "Compare timers on one log",
+        "url": "https://github.com/pgg898200-ship-it/cachepin/blob/racecurve/BOUNDS.md#compare-two-timers-on-the-same-winner-log"
+      }
     },
     {
       "slug": "pathprobe-dag",
