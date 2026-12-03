@@ -26,10 +26,13 @@ test("legacy initialization, notification, discovery, ping and real replay",asyn
   const ready = await post({jsonrpc:"2.0",method:"notifications/initialized"},{"MCP-Protocol-Version":legacy});
   assert.equal(ready.status,202); assert.equal(await ready.text(),"");
   const tools = await post(rpc("tools/list"),{"MCP-Protocol-Version":legacy});
-  assert.equal((await tools.json()).result.tools[0].name,"rankfence_analyze");
+  const [tool] = (await tools.json()).result.tools;
+  assert.equal(tool.name,"rankfence_analyze");
+  for (const [name, field] of Object.entries(tool.inputSchema.properties))
+    assert.ok(field.description?.trim(), `missing description for ${name}`);
   const ping = await post(rpc("ping"),{"MCP-Protocol-Version":legacy});
   assert.deepEqual((await ping.json()).result,{});
-  const args={rankings:[["a","b"],["a","c"]],k:1,page_size:1};
+  const [args] = tool.inputSchema.examples;
   assert.deepEqual((await runTool(args)).structuredContent,{ids:["a"],ids_read_in_replay:2,
     ids_in_full_query:4,ids_saved_in_replay:2,matches_exhaustive:true});
 });

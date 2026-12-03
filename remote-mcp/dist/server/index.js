@@ -91,12 +91,22 @@ const schema = {
   type: "object", additionalProperties: false, required: ["rankings", "k"],
   properties: {
     rankings: {type: "array", minItems: 1, maxItems: 32,
+      description: "One complete list of string document IDs per retriever, best first. " +
+        "IDs must be unique within each list. Supply at most 2,048 ID occurrences in total.",
       items: {type: "array", maxItems: 512, uniqueItems: true, items: string}},
-    k: {type: "integer", minimum: 1, maximum: 100},
-    page_size: {type: "integer", minimum: 1, maximum: 256, default: 8},
-    c: {type: "integer", minimum: 0, maximum: 1024, default: 60},
-    source_groups: {type: "array", minItems: 1, maxItems: 32, items: string}
-  }
+    k: {type: "integer", minimum: 1, maximum: 100,
+      description: "Maximum number of fused document IDs to return, highest score first."},
+    page_size: {type: "integer", minimum: 1, maximum: 256, default: 8,
+      description: "IDs read from each unfinished list per simulated round. " +
+        "Use 1 to check after every rank. Larger pages can read past the first provable winner."},
+    c: {type: "integer", minimum: 0, maximum: 1024, default: 60,
+      description: "Reciprocal rank fusion constant. A document at one-based rank r " +
+        "contributes 1 / (c + r) to its score. Larger values reduce the gap between ranks."},
+    source_groups: {type: "array", minItems: 1, maxItems: 32, items: string,
+      description: "Optional group label per ranking, in the same order. Use the same label " +
+        "for sources that can return the same ID. Omit when disjoint ownership is unknown."}
+  },
+  examples: [{rankings: [["a", "b"], ["a", "c"]], k: 1, page_size: 1}]
 };
 const analyzeTool = {
   name: "rankfence_analyze",
