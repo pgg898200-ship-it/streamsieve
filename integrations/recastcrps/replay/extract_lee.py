@@ -44,7 +44,8 @@ def valid_time(init, hours):
     return (datetime.strptime(init, "%Y%m%d%H") + timedelta(hours=hours)).strftime("%Y%m%d%H")
 
 
-def extract(a_rows, b_rows, first_target="2023090612", last_target="2023091612"):
+def extract(a_rows, b_rows, first_target="2023090612", last_target="2023091612", *,
+            include_partial=False):
     obs = {}
     for row in b_rows:
         if row[4] == "BEST" and not row[3].strip() and int(row[5]) == 0:
@@ -64,19 +65,26 @@ def extract(a_rows, b_rows, first_target="2023090612", last_target="2023091612")
         if wind > 0:
             unique_value(cycles[target, row[2]], member, wind)
     for (target, init), winds in sorted(cycles.items()):
-        if len(winds) == len(MEMBERS):
-            yield [target, init, obs[target], *(winds[m] for m in MEMBERS)]
+        if include_partial or len(winds) == len(MEMBERS):
+            yield [target, init, obs[target], *(winds.get(m) for m in MEMBERS)]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--storm", choices=STORMS, default="lee")
-    storm = parser.parse_args().storm
+    parser.add_argument("--partial-only", action="store_true",
+                        help="write nonempty cycles missing at least one positive member wind")
+    args = parser.parse_args()
+    storm = args.storm
     deck, first, last = STORMS[storm]
-    result = list(extract(rows("a" + deck), rows("b" + deck), first, last))
-    destination = Path(__file__).with_name(f"{storm}_gefs.csv")
+    result = list(extract(rows("a" + deck), rows("b" + deck), first, last,
+                          include_partial=args.partial_only))
+    if args.partial_only:
+        result = [row for row in result if None in row[3:]]
+    suffix = "_partial" if args.partial_only else ""
+    destination = Path(__file__).with_name(f"{storm}_gefs{suffix}.csv")
     with destination.open("w", encoding="ascii", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["target_utc", "init_utc", "observed_kt", *MEMBERS])
         writer.writerows(result)
-    print(f"{len(result)} complete cycles, SHA-256 {hashlib.sha256(destination.read_bytes()).hexdigest()}")
+    print(f"{len(result)} cycles, SHA-256 {hashlib.sha256(destination.read_bytes()).hexdigest()}")
