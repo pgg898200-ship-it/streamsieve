@@ -4,6 +4,53 @@ How many ranked results does your search service need to read before the top res
 
 [Run two public examples](https://rankfence-tools-pgg.tancurl3.chatgpt.site/) to see both stopping points. One query settles after 2 of 8 IDs. The other needs all 6. Each button calls the public MCP service with the displayed inputs.
 
+## Run the example advertised by the MCP server
+
+A Streamable HTTP client can discover the five input fields of `rankfence_analyze` and run the example in its JSON Schema. To try that round trip with the Python MCP SDK, run this in an empty directory with Python 3.10 or newer:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install 'mcp==1.29.0'
+```
+
+If your environment routes HTTP through a SOCKS proxy, install the optional transport with `python -m pip install "httpx[socks]"`. Then run the discovered example:
+
+```sh
+python - <<'PY'
+import asyncio
+import json
+
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
+
+
+async def main():
+    endpoint = "https://rankfence-tools-pgg.tancurl3.chatgpt.site/rpc"
+    async with streamable_http_client(endpoint) as (reader, writer, _):
+        async with ClientSession(reader, writer) as session:
+            await session.initialize()
+            catalogue = await session.list_tools()
+            tool = next(tool for tool in catalogue.tools if tool.name == "rankfence_analyze")
+            example = tool.inputSchema["examples"][0]
+            result = await session.call_tool(tool.name, example)
+            if result.isError:
+                raise RuntimeError(result.content)
+            print(json.dumps(result.structuredContent))
+
+
+asyncio.run(main())
+PY
+```
+
+The hosted example supplies `[["a", "b"], ["a", "c"]]` and requests one winner with a page size of one. Both lists rank `a` first. The replay can certify it after reading the first ID from each list. Expected result:
+
+```json
+{"ids":["a"],"ids_read_in_replay":2,"ids_in_full_query":4,"ids_saved_in_replay":2,"matches_exhaustive":true}
+```
+
+Use `tool.inputSchema["properties"]` to inspect the server’s descriptions of the rankings, top-k limit, page size, fusion constant and optional source groups. The replay sends all four entries to the service and counts the two a paged consumer would read.
+
 ## Replay one search with and without a shard map
 
 Connect a Streamable HTTP MCP client to `https://rankfence-tools-pgg.tancurl3.chatgpt.site/rpc` and call `rankfence_analyze` with the JSON below. You can also paste it into the [browser workbench](https://pgg-engineering-rankfence.static.hf.space/workbench.html).
