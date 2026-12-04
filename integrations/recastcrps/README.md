@@ -12,7 +12,7 @@ Score a changing ensemble of point forecasts after every revision. Each agent ha
 
 On one AMD EPYC 9V74 core, a revision followed immediately by a best-and-worst withdrawal query took **202 ns** with 4,096 unit-weight forecasts. A dedicated ordered-set/Fenwick implementation took **245 ns**. Enumerating all the leave-one-out scores took **37,875 ns**. These are medians of seven run averages. For a static ensemble, the sorted-prefix comparator won, **63 ns** to **186 ns**. [Native measurements and crossover cases](bench/README.md).
 
-On a Neoverse-N2 ARM64 runner, scoring each local revision to a 4,096-member ensemble took 86 ns with RecastCRPS and 195 ns with the Fenwick comparator. For the same-sized dynamic withdrawal-extremes benchmark reported above, ordered Fenwick led at 200 ns versus 248 ns for RecastCRPS. Both comparisons use medians of seven run averages. [ARM64 results, full baselines and latency](verification/2026-12-03/arm64/README.md).
+On a Neoverse-N2 ARM64 runner, scoring each local revision to a 4,096-member ensemble took 86 ns with RecastCRPS and 195 ns with the Fenwick comparator. For the same-sized dynamic withdrawal-extremes benchmark reported above, ordered Fenwick led at 200 ns versus 248 ns for RecastCRPS. Both comparisons use medians of seven run averages. [ARM64 results, full baselines and latency](verification/2026-12-03/arm64/README.md). The [next-day repeat](verification/2026-12-04/arm64/README.md) reproduced the fastest implementation in all 17 native scenarios.
 
 ## Try it
 
