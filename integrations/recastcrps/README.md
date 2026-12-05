@@ -12,6 +12,8 @@ Score a changing ensemble of point forecasts after every revision. Each agent ha
 
 On one AMD EPYC 9V74 core, a revision followed immediately by a best-and-worst withdrawal query took **202 ns** with 4,096 unit-weight forecasts. A dedicated ordered-set/Fenwick implementation took **245 ns**. Enumerating all the leave-one-out scores took **37,875 ns**. These are medians of seven run averages. For a static ensemble, the sorted-prefix comparator won, **63 ns** to **186 ns**. [Native measurements and crossover cases](bench/README.md).
 
+On a Neoverse-N2 ARM64 runner, scoring each local revision to a 4,096-member ensemble took 86 ns with RecastCRPS and 195 ns with the Fenwick comparator. For the same-sized dynamic withdrawal-extremes benchmark reported above, ordered Fenwick led at 200 ns versus 248 ns for RecastCRPS. Both comparisons use medians of seven run averages. [ARM64 results, full baselines and latency](verification/2026-12-03/arm64/README.md). The [next-day repeat](verification/2026-12-04/arm64/README.md) reproduced the fastest implementation in all 17 native scenarios.
+
 ## Try it
 
 For CPython 3.12 on x86-64 Linux compatible with `manylinux_2_24`, install the prebuilt wheel without a compiler. The URL pins both the artifact commit and the SHA-256 digest.
@@ -21,6 +23,14 @@ python -m pip install --only-binary=:all: 'https://raw.githubusercontent.com/pgg
 ```
 
 [Wheel build and verification](https://github.com/pgg898200-ship-it/streamsieve/tree/d1ded86e362068ee9f83766c032bc848b0e14e3c/integrations/recastcrps/wheels)
+
+For CPython 3.12 on ARM64 Linux compatible with `manylinux_2_24_aarch64`, install the ARM64 wheel with
+
+```sh
+python -m pip install --only-binary=:all: 'https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels/recastcrps-0.1.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_34_aarch64.whl#sha256=e91f237fce3bc0c0ff511360be7e890b20e0bf66ca67f4decc7db94db7639966'
+```
+
+[ARM64 wheel and benchmark results](https://github.com/pgg898200-ship-it/streamsieve/tree/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels) · [Fresh ARM64 installation check](https://github.com/pgg898200-ship-it/streamsieve/actions/runs/47539427200/job/145734119823)
 
 Install the [source distribution from Hugging Face](https://huggingface.co/spaces/pgg-engineering/recastcrps/resolve/main/recastcrps-0.1.0.tar.gz), install the GitHub release branch below, or build from source.
 
