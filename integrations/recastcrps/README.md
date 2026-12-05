@@ -24,6 +24,14 @@ python -m pip install --only-binary=:all: 'https://raw.githubusercontent.com/pgg
 
 [Wheel build and verification](https://github.com/pgg898200-ship-it/streamsieve/tree/d1ded86e362068ee9f83766c032bc848b0e14e3c/integrations/recastcrps/wheels)
 
+For CPython 3.12 on ARM64 Linux compatible with `manylinux_2_24_aarch64`, install the ARM64 wheel with
+
+```sh
+python -m pip install --only-binary=:all: 'https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels/recastcrps-0.1.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_34_aarch64.whl#sha256=e91f237fce3bc0c0ff511360be7e890b20e0bf66ca67f4decc7db94db7639966'
+```
+
+[ARM64 wheel and benchmark results](https://github.com/pgg898200-ship-it/streamsieve/tree/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels) · [Fresh ARM64 installation check](https://github.com/pgg898200-ship-it/streamsieve/actions/runs/47539427200/job/145734119823)
+
 Install the [source distribution from Hugging Face](https://huggingface.co/spaces/pgg-engineering/recastcrps/resolve/main/recastcrps-0.1.0.tar.gz), install the GitHub release branch below, or build from source.
 
 ```sh
