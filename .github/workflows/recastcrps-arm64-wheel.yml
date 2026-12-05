@@ -1,0 +1,64 @@
+name: RecastCRPS Linux ARM64 wheel
+on:
+  push:
+    branches: [build/recastcrps-arm64-wheel-20261205]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: integrations/recastcrps
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build audited wheel from the public release archive
+        if: ${{ hashFiles('integrations/recastcrps/wheels/arm64-requirements.txt') == '' }}
+        run: |
+          test "$(uname -m)" = aarch64
+          curl -fsSL --retry 2 'https://huggingface.co/spaces/pgg-engineering/recastcrps/resolve/8b5a3d11d5fc3671c1d471a014b386570d320eee/recastcrps-0.1.0.tar.gz' -o /tmp/recastcrps-0.1.0.tar.gz
+          echo 'a0f29d0159932c85d52613770db944708eedd513a63395e5169a78e15130d746  /tmp/recastcrps-0.1.0.tar.gz' | sha256sum -c -
+          python -m pip install 'auditwheel==6.8.2' 'patchelf==0.19.3.0'
+          CC=gcc CXX=g++ CFLAGS='-O2 -g0 -march=armv8-a' CXXFLAGS='-O2 -g0 -march=armv8-a' python -m pip wheel --no-cache-dir --no-deps -w /tmp/raw /tmp/recastcrps-0.1.0.tar.gz
+          auditwheel show /tmp/raw/*.whl
+          auditwheel repair --plat manylinux_2_34_aarch64 -w /tmp/armwheel /tmp/raw/*.whl
+          auditwheel show /tmp/armwheel/*.whl
+      - name: Install binary and check scoring
+        run: |
+          python -m venv /tmp/consumer
+          export CC=/missing CXX=/missing
+          if test -f wheels/arm64-requirements.txt; then
+            /tmp/consumer/bin/pip --isolated install --no-index --no-cache-dir --only-binary=:all: --require-hashes -r wheels/arm64-requirements.txt
+          else
+            /tmp/consumer/bin/pip --isolated install --no-index --only-binary=:all: /tmp/armwheel/*.whl
+          fi
+          /tmp/consumer/bin/python -m unittest discover -s tests -p test_python.py
+          /tmp/consumer/bin/pip install 'xskillscore==0.0.29' 'scoringrules[numba]==0.12.0' 'numpy==2.3.5' 'scipy==1.17.0' 'numba==0.68.1' 'llvmlite==0.50.0' 'array-api-compat==1.16.0'
+          /tmp/consumer/bin/python examples/xskillscore_withdrawals.py
+      - name: Validate native and Python baselines
+        if: ${{ hashFiles('integrations/recastcrps/wheels/arm64-requirements.txt') == '' }}
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          NUMBA_NUM_THREADS: "1"
+        run: |
+          cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+          for b in benchmark attribution extremes; do
+            c++ -std=c++17 -O3 -DNDEBUG -Iinclude bench/$b.cpp -o /tmp/$b
+            taskset -c "$cpu" /tmp/$b 3
+          done
+          taskset -c "$cpu" /tmp/consumer/bin/python comparison/scoringrules_bench.py
+          taskset -c "$cpu" /tmp/consumer/bin/python comparison/tail.py
+      - name: Export tested public wheel
+        if: ${{ hashFiles('integrations/recastcrps/wheels/arm64-requirements.txt') == '' }}
+        run: |
+          sha256sum /tmp/armwheel/*.whl
+          echo WHEEL_BYTES_BEGIN
+          base64 /tmp/armwheel/*.whl
+          echo WHEEL_BYTES_END
