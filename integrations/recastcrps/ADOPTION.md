@@ -1,5 +1,18 @@
 # RecastCRPS adoption evidence
 
+## December 6, 2026
+
+| Signal | Evidence verified to date |
+| --- | --- |
+| Unique independent integrating repositories | 0 found |
+| Independent reproductions, citations, integration requests | 0 found in each category |
+| PGG-owned checks | The shared binary installer passed on x86-64 and native ARM64. Each host replayed 124 Hurricane Lee cycles and 61 Milton cycles against xskillscore, totaling 5,920 score comparisons per host. [ARM64 run](https://github.com/pgg898200-ship-it/streamsieve/actions/runs/47669492588/job/146145038956) |
+| Parent repository stars / forks | 0 / 0 |
+| Space likes | 0 |
+| Downloads and bot traffic | Counts unavailable |
+
+Public repository, code, dependency-manifest and issue searches yielded no verified external integration. Crossref returned no citation under the product name. Private and unindexed use is unmeasured.
+
 ## December 2, 2026
 
 | Signal | Verified |
