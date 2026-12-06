@@ -16,21 +16,13 @@ On a Neoverse-N2 ARM64 runner, scoring each local revision to a 4,096-member ens
 
 ## Try it
 
-For CPython 3.12 on x86-64 Linux compatible with `manylinux_2_24`, install the prebuilt wheel without a compiler. The URL pins both the artifact commit and the SHA-256 digest.
+For CPython 3.12 on x86-64 or ARM64 Linux with glibc 2.24 or newer, run this command in a virtual environment. pip selects the wheel for the host and checks its SHA-256 digest. Both wheels install without a compiler.
 
 ```sh
-python -m pip install --only-binary=:all: 'https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/d1ded86e362068ee9f83766c032bc848b0e14e3c/integrations/recastcrps/wheels/recastcrps-0.1.0-cp312-cp312-manylinux_2_24_x86_64.whl#sha256=3870ee020fe788d9218e25f5e7823770c21b66551b93610b0d3a91a9149a064e'
+python -m pip install -r https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/a7d9cd5a77f8cb995b8106eb0c671f949d7c108f/integrations/recastcrps/wheels/requirements-linux-cp312.txt
 ```
 
-[Wheel build and verification](https://github.com/pgg898200-ship-it/streamsieve/tree/d1ded86e362068ee9f83766c032bc848b0e14e3c/integrations/recastcrps/wheels)
-
-For CPython 3.12 on ARM64 Linux compatible with `manylinux_2_24_aarch64`, install the ARM64 wheel with
-
-```sh
-python -m pip install --only-binary=:all: 'https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels/recastcrps-0.1.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_34_aarch64.whl#sha256=e91f237fce3bc0c0ff511360be7e890b20e0bf66ca67f4decc7db94db7639966'
-```
-
-[ARM64 wheel and benchmark results](https://github.com/pgg898200-ship-it/streamsieve/tree/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels) · [Fresh ARM64 installation check](https://github.com/pgg898200-ship-it/streamsieve/actions/runs/47539427200/job/145734119823)
+Run this requirements file as its own pip command. It disables package indexes for that invocation. [x86-64 wheel build](https://github.com/pgg898200-ship-it/streamsieve/tree/d1ded86e362068ee9f83766c032bc848b0e14e3c/integrations/recastcrps/wheels) · [ARM64 wheel build](https://github.com/pgg898200-ship-it/streamsieve/tree/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels) · [Native ARM64 install and forecast replay](https://github.com/pgg898200-ship-it/streamsieve/actions/runs/47669492588/job/146145038956)
 
 Install the [source distribution from Hugging Face](https://huggingface.co/spaces/pgg-engineering/recastcrps/resolve/main/recastcrps-0.1.0.tar.gz), install the GitHub release branch below, or build from source.
 
