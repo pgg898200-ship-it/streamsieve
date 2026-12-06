@@ -1,0 +1,1139 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 02:52:11) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+  "cpu": "aarch64",
+  "affinity": [
+    0
+  ],
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scoringrules": "0.12.0",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0",
+    "array-api-compat": "1.16.0"
+  },
+  "options": {
+    "sizes": [
+      8,
+      32,
+      512,
+      8192
+    ],
+    "steps": 128,
+    "small_batch_steps": 2048,
+    "repeats": 5,
+    "seed": 95722
+  },
+  "thread_settings": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "support": [
+    -2048,
+    2048
+  ],
+  "rows": [
+    {
+      "members": 8,
+      "edits": 2048,
+      "integer_weighted": false,
+      "methods": {
+        "recast": {
+          "setup_or_snapshot_ns": [
+            113202,
+            103282,
+            110306,
+            120633,
+            110153
+          ],
+          "score_loop_ns": [
+            678624,
+            649346,
+            662905,
+            668185,
+            670112
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 326.26220703125
+        },
+        "numpy_online": {
+          "setup_or_snapshot_ns": [
+            2768,
+            2223,
+            3343,
+            2864,
+            3087
+          ],
+          "score_loop_ns": [
+            54478022,
+            54427666,
+            54598344,
+            54466447,
+            54726848
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 26600.5966796875
+        },
+        "numba_online": {
+          "setup_or_snapshot_ns": [
+            2456,
+            3368,
+            2592,
+            3496,
+            2351
+          ],
+          "score_loop_ns": [
+            34190800,
+            33828853,
+            34005610,
+            34030385,
+            33974381
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 16604.3017578125
+        },
+        "numpy_batch": {
+          "setup_or_snapshot_ns": [
+            742788,
+            742180,
+            768699,
+            764091,
+            770619
+          ],
+          "score_loop_ns": [
+            475900,
+            310646,
+            294567,
+            271216,
+            288911
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 143.83154296875
+        },
+        "numba_batch": {
+          "setup_or_snapshot_ns": [
+            755891,
+            748387,
+            733069,
+            753027,
+            781154
+          ],
+          "score_loop_ns": [
+            162343,
+            150184,
+            167086,
+            144416,
+            150343
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 73.40966796875
+        }
+      }
+    },
+    {
+      "members": 32,
+      "edits": 128,
+      "integer_weighted": false,
+      "methods": {
+        "recast": {
+          "setup_or_snapshot_ns": [
+            111074,
+            111097,
+            113321,
+            103394,
+            112273
+          ],
+          "score_loop_ns": [
+            45533,
+            45189,
+            55933,
+            62436,
+            44998
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 355.7265625
+        },
+        "numpy_online": {
+          "setup_or_snapshot_ns": [
+            2455,
+            2472,
+            2656,
+            2704,
+            2848
+          ],
+          "score_loop_ns": [
+            3547262,
+            3612466,
+            3545454,
+            3588460,
+            3631809
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 28034.84375
+        },
+        "numba_online": {
+          "setup_or_snapshot_ns": [
+            2392,
+            2544,
+            2679,
+            2744,
+            2584
+          ],
+          "score_loop_ns": [
+            2262762,
+            2218853,
+            2215397,
+            2211453,
+            2246891
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 17334.7890625
+        },
+        "numpy_batch": {
+          "setup_or_snapshot_ns": [
+            67924,
+            53133,
+            54853,
+            52749,
+            54157
+          ],
+          "score_loop_ns": [
+            115489,
+            119161,
+            118337,
+            125721,
+            126681
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 930.9453125
+        },
+        "numba_batch": {
+          "setup_or_snapshot_ns": [
+            53421,
+            52469,
+            52485,
+            54277,
+            54260
+          ],
+          "score_loop_ns": [
+            74099,
+            81267,
+            82667,
+            88091,
+            82467
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 644.2734375
+        }
+      }
+    },
+    {
+      "members": 512,
+      "edits": 128,
+      "integer_weighted": false,
+      "methods": {
+        "recast": {
+          "setup_or_snapshot_ns": [
+            206484,
+            206996,
+            227538,
+            240122,
+            207300
+          ],
+          "score_loop_ns": [
+            48653,
+            47325,
+            47605,
+            51253,
+            47437
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 371.9140625
+        },
+        "numpy_online": {
+          "setup_or_snapshot_ns": [
+            22623,
+            22831,
+            21382,
+            21103,
+            21022
+          ],
+          "score_loop_ns": [
+            5312198,
+            5353307,
+            5193061,
+            5276648,
+            5221179
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 41223.8125
+        },
+        "numba_online": {
+          "setup_or_snapshot_ns": [
+            21319,
+            23750,
+            22999,
+            20711,
+            22423
+          ],
+          "score_loop_ns": [
+            3525223,
+            3510449,
+            3446964,
+            3498569,
+            3499984
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 27343.625
+        },
+        "numpy_batch": {
+          "setup_or_snapshot_ns": [
+            208428,
+            236634,
+            232379,
+            194292,
+            233978
+          ],
+          "score_loop_ns": [
+            2141569,
+            2176951,
+            2179839,
+            2091092,
+            2153032
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 16820.5625
+        },
+        "numba_batch": {
+          "setup_or_snapshot_ns": [
+            214635,
+            222643,
+            228803,
+            192788,
+            195996
+          ],
+          "score_loop_ns": [
+            1319826,
+            1346496,
+            1332057,
+            1318938,
+            1340049
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 10406.6953125
+        }
+      }
+    },
+    {
+      "members": 8192,
+      "edits": 128,
+      "integer_weighted": false,
+      "methods": {
+        "recast": {
+          "setup_or_snapshot_ns": [
+            1767095,
+            1763239,
+            1776015,
+            1810293,
+            1795006
+          ],
+          "score_loop_ns": [
+            63564,
+            64836,
+            64716,
+            59652,
+            66284
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 505.59375
+        },
+        "numpy_online": {
+          "setup_or_snapshot_ns": [
+            296902,
+            305302,
+            297951,
+            322685,
+            306358
+          ],
+          "score_loop_ns": [
+            32315687,
+            32551297,
+            32136993,
+            32407177,
+            32672849
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 253181.0703125
+        },
+        "numba_online": {
+          "setup_or_snapshot_ns": [
+            305222,
+            294934,
+            311214,
+            305949,
+            302566
+          ],
+          "score_loop_ns": [
+            26013596,
+            25816584,
+            26122205,
+            26036347,
+            25947936
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 203231.21875
+        },
+        "numpy_batch": {
+          "setup_or_snapshot_ns": [
+            1396901,
+            1362799,
+            1352768,
+            1317434,
+            1371791
+          ],
+          "score_loop_ns": [
+            29305417,
+            29412459,
+            29354326,
+            29337351,
+            29424378
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 229330.671875
+        },
+        "numba_batch": {
+          "setup_or_snapshot_ns": [
+            1315090,
+            1335553,
+            1424044,
+            1424451,
+            1390525
+          ],
+          "score_loop_ns": [
+            23584692,
+            23497361,
+            23446947,
+            23774977,
+            23533855
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 183858.2421875
+        }
+      }
+    },
+    {
+      "members": 8,
+      "edits": 2048,
+      "integer_weighted": true,
+      "methods": {
+        "recast": {
+          "setup_or_snapshot_ns": [
+            112345,
+            113441,
+            116025,
+            111921,
+            116161
+          ],
+          "score_loop_ns": [
+            695431,
+            707726,
+            709406,
+            703719,
+            714365
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 1.3642420526593924e-12,
+            "log10_max_abs": -11.865108567503567,
+            "min_signed_delta": -9.094947017729282e-13,
+            "max_signed_delta": 1.3642420526593924e-12,
+            "min_signed_rel_nonzero": -8.496188244647583e-16,
+            "max_signed_rel_nonzero": 9.624534750838276e-16,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 345.5693359375
+        },
+        "numpy_online": {
+          "setup_or_snapshot_ns": [
+            4895,
+            5184,
+            5072,
+            6128,
+            4600
+          ],
+          "score_loop_ns": [
+            117787195,
+            116453114,
+            117217652,
+            118299700,
+            117992742
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 57513.27880859375
+        },
+        "numba_online": {
+          "setup_or_snapshot_ns": [
+            3879,
+            4751,
+            4720,
+            4743,
+            3912
+          ],
+          "score_loop_ns": [
+            113999883,
+            113312844,
+            112875101,
+            114136035,
+            112337245
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 4.547473508864641e-13,
+            "log10_max_abs": -12.34222982222323,
+            "min_signed_delta": -4.547473508864641e-13,
+            "max_signed_delta": 4.547473508864641e-13,
+            "min_signed_rel_nonzero": -3.6353032239189086e-16,
+            "max_signed_rel_nonzero": 3.94419563861906e-16,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 55328.537109375
+        },
+        "numpy_batch": {
+          "setup_or_snapshot_ns": [
+            1324458,
+            1297484,
+            1306379,
+            1308962,
+            1291499
+          ],
+          "score_loop_ns": [
+            907538,
+            649545,
+            624459,
+            642362,
+            635803
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 313.6533203125
+        },
+        "numba_batch": {
+          "setup_or_snapshot_ns": [
+            1315322,
+            1306787,
+            1328153,
+            1313762,
+            1309203
+          ],
+          "score_loop_ns": [
+            798929,
+            823567,
+            677856,
+            692199,
+            696558
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 4.547473508864641e-13,
+            "log10_max_abs": -12.34222982222323,
+            "min_signed_delta": -4.547473508864641e-13,
+            "max_signed_delta": 4.547473508864641e-13,
+            "min_signed_rel_nonzero": -3.6353032239189086e-16,
+            "max_signed_rel_nonzero": 3.94419563861906e-16,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 340.1162109375
+        }
+      }
+    },
+    {
+      "members": 32,
+      "edits": 128,
+      "integer_weighted": true,
+      "methods": {
+        "recast": {
+          "setup_or_snapshot_ns": [
+            112865,
+            115201,
+            117025,
+            105874,
+            114889
+          ],
+          "score_loop_ns": [
+            49685,
+            50389,
+            50269,
+            66732,
+            49173
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 9.094947017729282e-13,
+            "log10_max_abs": -12.041199826559248,
+            "min_signed_delta": -9.094947017729282e-13,
+            "max_signed_delta": 5.115907697472721e-13,
+            "min_signed_rel_nonzero": -8.96893851048652e-16,
+            "max_signed_rel_nonzero": 1.0630860819077128e-15,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 392.7265625
+        },
+        "numpy_online": {
+          "setup_or_snapshot_ns": [
+            5239,
+            5031,
+            4840,
+            4496,
+            4839
+          ],
+          "score_loop_ns": [
+            7819337,
+            7731447,
+            7615557,
+            7737854,
+            7687737
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 60401.9296875
+        },
+        "numba_online": {
+          "setup_or_snapshot_ns": [
+            4312,
+            4847,
+            4927,
+            4736,
+            4472
+          ],
+          "score_loop_ns": [
+            7268634,
+            7185679,
+            7308776,
+            7324383,
+            7238347
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 6.821210263296962e-13,
+            "log10_max_abs": -12.166138563167548,
+            "min_signed_delta": -4.547473508864641e-13,
+            "max_signed_delta": 6.821210263296962e-13,
+            "min_signed_rel_nonzero": -4.390941155651444e-16,
+            "max_signed_rel_nonzero": 6.693056752032617e-16,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 56786.203125
+        },
+        "numpy_batch": {
+          "setup_or_snapshot_ns": [
+            90531,
+            110057,
+            119377,
+            91851,
+            94642
+          ],
+          "score_loop_ns": [
+            222323,
+            246714,
+            243882,
+            248665,
+            249145
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 1927.453125
+        },
+        "numba_batch": {
+          "setup_or_snapshot_ns": [
+            94139,
+            89707,
+            90971,
+            96778,
+            97642
+          ],
+          "score_loop_ns": [
+            218755,
+            280471,
+            227418,
+            262408,
+            232090
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 6.821210263296962e-13,
+            "log10_max_abs": -12.166138563167548,
+            "min_signed_delta": -4.547473508864641e-13,
+            "max_signed_delta": 6.821210263296962e-13,
+            "min_signed_rel_nonzero": -4.390941155651444e-16,
+            "max_signed_rel_nonzero": 6.693056752032617e-16,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 1813.203125
+        }
+      }
+    },
+    {
+      "members": 512,
+      "edits": 128,
+      "integer_weighted": true,
+      "methods": {
+        "recast": {
+          "setup_or_snapshot_ns": [
+            204860,
+            212052,
+            228050,
+            214731,
+            212923
+          ],
+          "score_loop_ns": [
+            50781,
+            52157,
+            50405,
+            52229,
+            51757
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 1.0913936421275139e-11,
+            "log10_max_abs": -10.962018580511623,
+            "min_signed_delta": -1.0913936421275139e-11,
+            "max_signed_delta": 7.275957614183426e-12,
+            "min_signed_rel_nonzero": -1.1037769692439714e-14,
+            "max_signed_rel_nonzero": 1.0264532676922038e-14,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 404.3515625
+        },
+        "numpy_online": {
+          "setup_or_snapshot_ns": [
+            45909,
+            44613,
+            57861,
+            43757,
+            43629
+          ],
+          "score_loop_ns": [
+            10677600,
+            10735949,
+            10694479,
+            10902842,
+            10783634
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 83874.6015625
+        },
+        "numba_online": {
+          "setup_or_snapshot_ns": [
+            39318,
+            43798,
+            44565,
+            39702,
+            43166
+          ],
+          "score_loop_ns": [
+            9996272,
+            10088867,
+            9986729,
+            9991272,
+            10023838
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 1.5916157281026244e-12,
+            "log10_max_abs": -11.798161777872954,
+            "min_signed_delta": -1.5916157281026244e-12,
+            "max_signed_delta": 1.1368683772161603e-12,
+            "min_signed_rel_nonzero": -1.6594657579091288e-15,
+            "max_signed_rel_nonzero": 1.1140570654281084e-15,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 78095.875
+        },
+        "numpy_batch": {
+          "setup_or_snapshot_ns": [
+            222643,
+            202124,
+            199884,
+            191237,
+            202580
+          ],
+          "score_loop_ns": [
+            2964592,
+            2959177,
+            2964968,
+            2929066,
+            2984264
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 23160.875
+        },
+        "numba_batch": {
+          "setup_or_snapshot_ns": [
+            180405,
+            219083,
+            226283,
+            191077,
+            216851
+          ],
+          "score_loop_ns": [
+            2666979,
+            2673738,
+            2690488,
+            2709144,
+            2644547
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 1.5916157281026244e-12,
+            "log10_max_abs": -11.798161777872954,
+            "min_signed_delta": -1.5916157281026244e-12,
+            "max_signed_delta": 1.1368683772161603e-12,
+            "min_signed_rel_nonzero": -1.6594657579091288e-15,
+            "max_signed_rel_nonzero": 1.1140570654281084e-15,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 20888.578125
+        }
+      }
+    },
+    {
+      "members": 8192,
+      "edits": 128,
+      "integer_weighted": true,
+      "methods": {
+        "recast": {
+          "setup_or_snapshot_ns": [
+            1745513,
+            1769565,
+            1768086,
+            1756030,
+            1749415
+          ],
+          "score_loop_ns": [
+            65804,
+            65932,
+            65571,
+            63836,
+            67052
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 1.837179297581315e-10,
+            "log10_max_abs": -9.735848457112624,
+            "min_signed_delta": -1.837179297581315e-10,
+            "max_signed_delta": 1.1186784831807017e-10,
+            "min_signed_rel_nonzero": -2.191470951830467e-13,
+            "max_signed_rel_nonzero": 1.520582984826694e-13,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 514.09375
+        },
+        "numpy_online": {
+          "setup_or_snapshot_ns": [
+            571515,
+            574843,
+            594353,
+            587313,
+            594689
+          ],
+          "score_loop_ns": [
+            69748615,
+            70409844,
+            69394302,
+            69831922,
+            70800506
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 545561.890625
+        },
+        "numba_online": {
+          "setup_or_snapshot_ns": [
+            600529,
+            570923,
+            574675,
+            600313,
+            589689
+          ],
+          "score_loop_ns": [
+            65921559,
+            65626882,
+            66088836,
+            66436781,
+            67233050
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 1.2732925824820995e-11,
+            "log10_max_abs": -10.89507179088101,
+            "min_signed_delta": -7.048583938740194e-12,
+            "max_signed_delta": 1.2732925824820995e-11,
+            "min_signed_rel_nonzero": -7.149109588033464e-15,
+            "max_signed_rel_nonzero": 7.77285512598133e-15,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 516319.03125
+        },
+        "numpy_batch": {
+          "setup_or_snapshot_ns": [
+            2733838,
+            2791635,
+            2764293,
+            2716648,
+            2893708
+          ],
+          "score_loop_ns": [
+            73353096,
+            72800481,
+            72040410,
+            72549689,
+            73938759
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 0,
+            "log10_max_abs": null,
+            "min_signed_delta": 0,
+            "max_signed_delta": 0,
+            "min_signed_rel_nonzero": 0,
+            "max_signed_rel_nonzero": 0,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 568753.7578125
+        },
+        "numba_batch": {
+          "setup_or_snapshot_ns": [
+            2816905,
+            2854255,
+            2755702,
+            2793987,
+            2783388
+          ],
+          "score_loop_ns": [
+            65131824,
+            64882986,
+            64971396,
+            65514601,
+            65823565
+          ],
+          "delta_vs_numpy_batch_qd": {
+            "max_abs": 1.2732925824820995e-11,
+            "log10_max_abs": -10.89507179088101,
+            "min_signed_delta": -7.048583938740194e-12,
+            "max_signed_delta": 1.2732925824820995e-11,
+            "min_signed_rel_nonzero": -7.149109588033464e-15,
+            "max_signed_rel_nonzero": 7.77285512598133e-15,
+            "zero_reference_count": 0
+          },
+          "median_ns_per_edit_score": 508842.375
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "include/recastcrps.hpp": "5e5945696e21ab9eda8fa0d99a59520566f169ef70d0a069dafec52117f56c34",
+    "python/recastcrps/module.cpp": "484cf52b6f205604851e8e50ef42137a4d3a73cae4e5cc1addb66d5c9c3c4968"
+  }
+}
