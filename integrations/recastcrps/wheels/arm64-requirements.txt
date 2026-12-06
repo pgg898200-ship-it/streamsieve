@@ -1,1 +1,1 @@
-recastcrps @ https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels/recastcrps-0.1.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_34_aarch64.whl --hash=sha256:e91f237fce3bc0c0ff511360be7e890b20e0bf66ca67f4decc7db94db7639966
+-r requirements-linux-cp312.txt
