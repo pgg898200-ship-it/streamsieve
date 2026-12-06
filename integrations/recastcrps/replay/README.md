@@ -76,3 +76,27 @@ The denominators are the squared member counts before and after removal. For tie
 To reproduce the integer numerators, compute `n * sum(abs(x_i - y)) - sum_{i<j} abs(x_i - x_j)` for the full ensemble and each omission. A separate check integrated the squared empirical CDF error over adjacent sorted distinct forecasts and the observation. On each interval it multiplied the interval width by the square of the difference between the count at or below the left endpoint and the observed CDF at that endpoint scaled by n. Both calculations agreed exactly on all 5,920 scores. The fixture stores the full score, the control withdrawal and the two extrema for each cycle.
 
 Withdrawing AC00 lowered empirical CRPS in 66 of 124 Lee cycles and 38 of 61 Milton cycles. Those are retrospective, equally counted cycles from two storms with repeated verifying times. They do not establish that dropping the control improves future forecasts.
+
+## Score cycles with missing members
+
+After installing RecastCRPS, run `python replay/partial_cycles.py` from the RecastCRPS directory. This offline example scores all 195 nonempty cycles from the Lee and Milton extraction windows. It joins the complete fixtures with [eight partial Lee cycles](lee_gefs_partial.csv) and [two partial Milton cycles](milton_gefs_partial.csv).
+
+A blank cell means that the extraction found no positive wind estimate for that member at that initialization, lead and target. The example treats each cycle as a snapshot, clears previously active slots with missing winds, and gives equal weight to the available members. A new verifying time starts a new panel. This policy assumes the cycle is ready to verify. A live feed that delivers members separately needs a way to identify that point. An archive blank alone gives no arrival time or cause of absence.
+
+| Storm | Nonempty cycles | Partial cycles | Previously active slots cleared | Cycles affected by carrying forecasts forward |
+| --- | ---: | ---: | ---: | ---: |
+| Lee | 132 | 8 | 16 | 6 |
+| Milton | 63 | 2 | 0 | 0 |
+
+Every resulting CRPS matched a direct pairwise calculation over the members present in the cycle to within 10⁻¹⁰ knots. For Lee’s September 3, 2023, 18 UTC initialization verifying September 6 at 12 UTC, 13 current winds scored 17.615385 knots. Retaining eight winds from the prior initialization gave 21 winds and 19.916100 knots. The 2.300715-knot difference measures the effect of that missing-member policy on one historical cycle.
+
+On the ten partial cycles, the replay also checks every slot returned by `leave_one_out`. All 262 active-member withdrawals agreed with the direct score for the surviving members within 10⁻¹⁰ knots. The 48 inactive slots returned `None`. An adapter can use the original member index even when the available ensemble shrinks.
+
+To regenerate just the supplemental rows from the pinned NOAA decks, run
+
+```sh
+python replay/extract_lee.py --storm lee --partial-only
+python replay/extract_lee.py --storm milton --partial-only
+```
+
+Cycles with no positive member winds have no empirical distribution to score and are excluded. The default extraction still writes only complete cycles.

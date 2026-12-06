@@ -87,6 +87,6 @@ c++ -std=c++17 -O2 -Iinclude tests/test_recast.cpp -o /tmp/test-recast && /tmp/t
 python -m unittest discover -s tests -p test_python.py
 ```
 
-The [NOAA replay](replay/README.md) checks every updated score against a direct weighted-pair calculation. The [Python comparison](comparison/README.md) includes both immediate revisions and already materialized offline batches. The [native benchmarks](bench/README.md) include an independent Fenwick implementation and a dedicated endpoint index.
+The [NOAA replay](replay/README.md) checks every updated score against a direct weighted-pair calculation. The [missing-member example](replay/README.md#score-cycles-with-missing-members) shows how to clear absent members and verify withdrawal scores on incomplete GEFS cycles. The [Python comparison](comparison/README.md) includes both immediate revisions and already materialized offline batches. The [native benchmarks](bench/README.md) include an independent Fenwick implementation and a dedicated endpoint index.
 
 To open the historical replay locally, run `python -m http.server 8000` from this directory and navigate to `http://localhost:8000/demo/`. The WebAssembly binary is included; the [build script](demo/build_wasm.sh) rebuilds it with Zig 0.14.1.
