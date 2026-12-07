@@ -39,7 +39,7 @@ Choose a tool by the operation you need. Each product has editable vector artwor
 | [Guardshift](https://github.com/pgg898200-ship-it/chronosieve/tree/releases/guardshift/guardshift) | Find the conditions that turned on or off after a batch of updates. | [Example](https://huggingface.co/spaces/pgg-engineering/guardshift) · [Artwork](motifs/guardshift.svg) |
 | [KthWake](https://github.com/pgg898200-ship-it/chronosieve/tree/releases/kthwake-0.1.0/companions/kthwake) | Report when an event count crosses a threshold inside a sliding time window. | [Example](https://pgg-engineering-kthwake.static.hf.space/) · [Artwork](motifs/kthwake.svg) |
 | [Pulsefold](https://github.com/pgg898200-ship-it/streamsieve/tree/pulsefold-v0.1.0/pulsefold) | Detect stale heartbeats for readers with different deadlines. | [Example](https://huggingface.co/spaces/pgg-engineering/pulsefold) · [Artwork](motifs/pulsefold.svg) |
-| [EdgeChime](https://github.com/pgg898200-ship-it/streamsieve/tree/main/edgechime) | Find which rectangular zones a moving point just entered or left. | [Example](https://huggingface.co/spaces/pgg-engineering/edgechime) · [Artwork](motifs/edgechime.svg) |
+| [EdgeChime](https://github.com/pgg898200-ship-it/streamsieve/tree/main/edgechime) | Find which rectangular zones a moving point just entered or left. | [Example](https://pgg898200-ship-it.github.io/cachepin/edgechime/antimeridian/) · [Artwork](motifs/edgechime.svg) |
 
 ## Telemetry, time series and forecasts
 

@@ -53,6 +53,10 @@ stop();
 
 ### What the replay measures
 
+[![At 18°S, crossing from 179°E to 179°W stays inside Fiji. Two rectangle callbacks become zero zone events.](https://pgg898200-ship-it.github.io/cachepin/edgechime/antimeridian/route.svg)](https://pgg898200-ship-it.github.io/cachepin/edgechime/antimeridian/)
+
+[Step through all nine moves in Leaflet](https://pgg898200-ship-it.github.io/cachepin/edgechime/antimeridian/).
+
 Over nine moves, directly forwarding callbacks from the split rectangles produces **12 callbacks**. Combining the pieces by zone ID produces **8**. The difference occurs on two moves where the point switches between pieces while staying inside Fiji. These counts measure event correctness on the supplied route. The test checks point membership and every ordered move between 117 positions against a direct longitude/latitude predicate, including the TomTom box and both RFC boxes.
 
 ### Coordinate and event contract

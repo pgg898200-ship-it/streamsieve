@@ -190,7 +190,11 @@
       "slug": "edgechime",
       "name": "EdgeChime",
       "source": "https://github.com/pgg898200-ship-it/streamsieve/tree/main/edgechime",
-      "demo": "https://huggingface.co/spaces/pgg-engineering/edgechime",
+      "demo": "https://pgg898200-ship-it.github.io/cachepin/edgechime/antimeridian/",
+      "workflow": {
+        "label": "Cartesian floor map",
+        "url": "https://pgg898200-ship-it.github.io/cachepin/edgechime/"
+      },
       "space": "https://huggingface.co/spaces/pgg-engineering/edgechime",
       "lines": [
         "Find which rectangular",
