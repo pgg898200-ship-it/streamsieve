@@ -56,7 +56,7 @@ import { EdgeChime } from 'https://cdn.jsdelivr.net/gh/pgg898200-ship-it/streams
 
 **Use cases.** Wake an agent when a tracked object changes rooms, update area-of-interest subscriptions in a multiplayer simulation, or route sampled positions to dashboards whose rectangles gained or lost the object. Keep the last point per object in the application. Call `at` once to seed membership when you need a complete initial snapshot.
 
-**Geometry.** A zone contains `minX ≤ x < maxX` and `minY ≤ y < maxY`. Coordinates are finite Cartesian numbers. IDs are zero-based insertion positions. Identical rectangles retain separate IDs. Callbacks run synchronously, in unspecified order, once per changed ID. Both query methods return the callback count. A jump from outside to outside produces no event, even if the straight line passes through the zone. Project geographic coordinates or handle longitude wrap in the caller as needed. Rebuild the index when subscriptions change.
+**Geometry.** A zone contains `minX ≤ x < maxX` and `minY ≤ y < maxY`. Coordinates are finite Cartesian numbers. IDs are zero-based insertion positions. Identical rectangles retain separate IDs. Callbacks run synchronously, in unspecified order, once per changed ID. Both query methods return the callback count. A jump from outside to outside produces no event, even if the straight line passes through the zone. Project geographic coordinates or handle longitude wrap in the caller as needed. For GPS zones that cross 180° longitude, the [GeoJSON bounding-box example](examples/antimeridian/README.md) keeps one zone ID on both sides of the date line. Rebuild the index when subscriptions change.
 
 ## Stream positions from multiple agents
 
