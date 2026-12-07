@@ -1,5 +1,18 @@
 # RecastCRPS adoption evidence
 
+## December 7, 2026
+
+| Signal | Verified |
+| --- | --- |
+| Unique independent integrating repositories | 0 found cumulatively |
+| Independent reproductions, citations, integration requests | 0 found in each category |
+| Project-owned verification | [Beryl replay](replay/README.md#replay-hurricane-beryl-with-missing-members), 158 NOAA cycles |
+| Parent repository stars / forks | 0 / 0 |
+| Space likes | 0 |
+| Downloads and bot traffic | No verified counts |
+
+Searches covered public GitHub repositories, code, requirements files, pyproject files and issues, Crossref, public web results and Space discussions. The input data came from NOAA. PGG ran the replay.
+
 ## December 6, 2026
 
 | Signal | Evidence verified to date |

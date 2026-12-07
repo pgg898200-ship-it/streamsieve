@@ -13,11 +13,14 @@ from urllib.request import urlopen
 
 ROOT = "https://ftp.nhc.noaa.gov/atcf/archive/"
 STORMS = {
+    "beryl": ("al022024", "2024062812", "2024071112"),
     "lee": ("al132023", "2023090612", "2023091612"),
     "milton": ("al142024", "2024100512", "2024101112"),
 }
 # Pin uncompressed data. NOAA can recompress an unchanged archive.
 DECKS = {
+    "aal022024": "fb0fbc1de400fec8b6ecf2732eed81e03cb7d6e397620be5b0b40ba57f2231ea",
+    "bal022024": "1a91d2c11ab92448caf50b3c91fdc7b85ea615d71937ca0d416911bf5dae7462",
     "aal142024": "ff22195e57856976f6ccb7bff7971f78ce0252fd14ee13fa37d177aa9dc7ce41",
     "bal142024": "2e0ae27ed0a7594c5545ec4e94257a3ddf185c28f343117f0f6b055d19e71285",
     "aal132023": "0ed6ffa50154f6055f8a3cba4db475e3b4a42e99e61080c9b811809204556cbe",

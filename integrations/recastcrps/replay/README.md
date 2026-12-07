@@ -100,3 +100,18 @@ python replay/extract_lee.py --storm milton --partial-only
 ```
 
 Cycles with no positive member winds have no empirical distribution to score and are excluded. The default extraction still writes only complete cycles.
+
+## Replay Hurricane Beryl with missing members
+
+The Beryl fixture covers all 14 daily 12 UTC best-track observations from June 28 through July 11, 2024, including the extratropical phase. Of 168 possible initialization and target pairs, 144 had all 31 members, 14 had between 28 and 30, and 10 had no qualifying panel. The complete-cycle replay checked 4,464 member updates against the pairwise CRPS definition.
+
+On nine cycles, carrying a missing member's previous wind forecast forward changed the empirical CRPS. The largest absolute difference from scoring only the reported members was 0.778689 knots. On the partial cycles, all 410 active-member withdrawals matched the direct calculation, and all 24 absent slots returned `None`.
+
+From the RecastCRPS directory, run `python replay/partial_cycles.py` with the installed package to check all three storms offline. For a batch reference on complete Beryl panels, run the [xskillscore example](../examples/README.md#compare-member-withdrawals-with-xskillscore). To rebuild the bundled CSVs from the original [NOAA forecast deck](https://ftp.nhc.noaa.gov/atcf/archive/2024/aal022024.dat.gz) and [best-track deck](https://ftp.nhc.noaa.gov/atcf/archive/2024/bal022024.dat.gz), run
+
+```sh
+python replay/extract_lee.py --storm beryl
+python replay/extract_lee.py --storm beryl --partial-only
+```
+
+The extractor verifies both uncompressed NOAA inputs by SHA-256. The expected CSV digests are `6b1298c9ec9a5aad25e13c193a77665bf6e7deed6edeb624b39795a253591201` for complete cycles and `409d65956b26f8d8bbd2710f9da68d30ff2eb77c72360a5b6b6b6374cd990309` for partial cycles.

@@ -8,19 +8,20 @@ The `member` dimension follows [xskillscore's ensemble interface](https://xskill
 
 ## Compare member withdrawals with xskillscore
 
-Run from the RecastCRPS source directory in a CPython 3.12 virtual environment. On compatible x86-64 Linux systems, [install the prebuilt wheel](../README.md#try-it), then run the commands below. For a source build, first install RecastCRPS with `python -m pip install .` using a C++17 compiler and Python headers.
+Run from the RecastCRPS source directory in a CPython 3.12 virtual environment. On compatible x86-64 and ARM64 Linux systems, [install the prebuilt wheel](../README.md#try-it), then run the commands below. For a source build, first install RecastCRPS with `python -m pip install .` using a C++17 compiler and Python headers.
 
 ```sh
 python -m pip install 'xskillscore==0.0.29'
 python examples/xskillscore_withdrawals.py
 ```
 
-The [example](xskillscore_withdrawals.py) reads the bundled Lee and Milton forecast cycles. RecastCRPS keeps one ensemble per verifying time and replaces its 31 member forecasts in initialization order. xskillscore scores the completed panels in a batch, then drops each named member in turn and scores the remaining 30. Passing `dim=[]` preserves each cycle. Both paths use equally weighted empirical CRPS and compare scores in knots.
+The [example](xskillscore_withdrawals.py) reads the bundled Lee, Milton and Beryl forecast cycles. RecastCRPS keeps one ensemble per verifying time and replaces its 31 member forecasts in initialization order. xskillscore scores the completed panels in a batch, then drops each named member in turn and scores the remaining 30. Passing `dim=[]` preserves each cycle. Both paths use equally weighted empirical CRPS and compare scores in knots.
 
 | Storm | Complete cycles | Full and withdrawal scores checked | Largest absolute difference |
 | --- | ---: | ---: | ---: |
 | Lee | 124 | 3,968 | 2.84 × 10⁻¹⁴ kn |
 | Milton | 61 | 1,952 | 2.84 × 10⁻¹⁴ kn |
+| Beryl | 144 | 4,608 | 3.20 × 10⁻¹⁴ kn |
 
 The November 26 check used xskillscore 0.0.29, xarray 2026.9.0, properscoring 0.1, pandas 3.1.1 and NumPy 2.3.5. The script raises an assertion if any absolute difference exceeds 10⁻¹⁰ knots. These complete-panel checks cover integer wind speeds, equal weights and a common observation for each target. [xskillscore ensemble CRPS](https://xskillscore.readthedocs.io/en/stable/api/xskillscore.crps_ensemble.html) · [NOAA inputs and exact withdrawal reference](../replay/README.md)
 
