@@ -49,3 +49,36 @@ with TrustCalibrator(n_agents=len(winds)) as trust:
 ```
 
 The example prints `63.387 69.461`. Both outputs are in knots. The first is the fused point prediction. The second is the score of the equally weighted forecast distribution against the eventual best-track estimate.
+
+## Score forecasts with missing members in xskillscore
+
+When a forecast cycle is ready, some GEFS members may have no wind estimate. Keep each named member's slot in RecastCRPS and erase it if its value is absent in the new cycle. Pass only the reported winds to `xskillscore.crps_ensemble` for that cycle. For a withdrawal, remove the selected member and score the remaining winds with equal weights.
+
+From `integrations/recastcrps`, run these commands in a CPython 3.12 virtual environment on x86-64 or ARM64 Linux with glibc 2.24 or newer. Other platforms can use the [source installation](../README.md#try-it) before installing xskillscore.
+
+```sh
+python -m pip install -r https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/a7d9cd5a77f8cb995b8106eb0c671f949d7c108f/integrations/recastcrps/wheels/requirements-linux-cp312.txt
+python -m pip install 'xskillscore==0.0.29'
+python replay/xskillscore_partial.py
+```
+
+The [replay](../replay/xskillscore_partial.py) reads the complete and partial snapshots in initialization order for each verifying time. It checks the full score on every cycle. On partial cycles it also checks every returned withdrawal score against xskillscore to an absolute tolerance of 10⁻¹⁰ knots and checks that each absent member's slot returns `None`.
+
+| Storm | Partial cycles | Full scores on partial cycles | Active-member withdrawal scores | Absent slots |
+| --- | ---: | ---: | ---: | ---: |
+| Lee | 8 | 8 | 204 | 44 |
+| Milton | 2 | 2 | 58 | 4 |
+
+![Lee at 18 UTC on September 3, 2023. The 13 current winds score 17.615385 knots. Carrying eight earlier winds forward scores 19.916100 knots across 21 members.](partial-members.svg)
+
+The CSVs record snapshots with at least one reported wind, in integer knots. A blank cell carries no arrival timestamp. For another storm in this format, supply the directory containing both `NAME_gefs.csv` and `NAME_gefs_partial.csv`. For example, the Beryl fixtures from [PR #18](https://github.com/pgg898200-ship-it/streamsieve/pull/18) can be checked separately from the bundled inputs.
+
+```sh
+beryl_dir=$(mktemp -d)
+base=https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/e5277f38574c2a6db00586ee705b7cf3ac2ea80a/integrations/recastcrps/replay
+curl -fsSL "$base/beryl_gefs.csv" -o "$beryl_dir/beryl_gefs.csv"
+curl -fsSL "$base/beryl_gefs_partial.csv" -o "$beryl_dir/beryl_gefs_partial.csv"
+python replay/xskillscore_partial.py --replay-dir "$beryl_dir" beryl
+```
+
+Those two pinned files give 424 checked scores across 14 partial Beryl cycles and 24 absent slots.
