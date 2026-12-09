@@ -16,7 +16,7 @@ def pairwise_score(winds, observed):
     return (n * distances - spread) / (n * n)
 
 
-def check_omissions(panel, reported, observed):
+def check_omissions(panel, reported, observed, reference=pairwise_score):
     omissions = panel.leave_one_out(observed)
     for slot, member in enumerate(MEMBERS):
         score = omissions[slot]
@@ -25,15 +25,15 @@ def check_omissions(panel, reported, observed):
                 raise AssertionError((member, score, "expected None"))
         else:
             survivors = [wind for i, wind in reported.items() if i != slot]
-            expected = pairwise_score(survivors, observed)
+            expected = reference(survivors, observed)
             if not isclose(score, expected, rel_tol=0, abs_tol=1e-10):
                 raise AssertionError((member, score, expected))
 
 
-def replay(storm):
+def replay(storm, *, directory=Path(__file__).parent, reference=pairwise_score):
     cycles = []
     for suffix in ("", "_partial"):
-        path = Path(__file__).with_name(f"{storm}_gefs{suffix}.csv")
+        path = directory / f"{storm}_gefs{suffix}.csv"
         with path.open(newline="") as data:
             cycles.extend(csv.DictReader(data))
     cycles.sort(key=lambda row: (row["target_utc"], row["init_utc"]))
@@ -53,12 +53,12 @@ def replay(storm):
                 panel.set(slot, wind)
             active = set(reported)
             score = panel.score(observed)
-            expected = pairwise_score(list(reported.values()), observed)
+            expected = reference(list(reported.values()), observed)
             if not isclose(score, expected, rel_tol=0, abs_tol=1e-10):
                 raise AssertionError((storm, row["target_utc"], row["init_utc"], score, expected))
             if len(reported) < len(MEMBERS):
                 partial += 1
-                check_omissions(panel, reported, observed)
+                check_omissions(panel, reported, observed, reference)
                 if len(reported) > 1:
                     held_out += len(reported)
                 inactive += len(MEMBERS) - len(reported)
@@ -72,6 +72,7 @@ def replay(storm):
     print(f"{storm}: {len(cycles)} cycles, {partial} partial, {withdrawals} slot removals; "
           f"carry-forward adds stale members in {affected} cycles, "
           f"max absolute CRPS difference {largest_change:.6f} kn")
+    return partial, partial + held_out, inactive
 
 
 if __name__ == "__main__":

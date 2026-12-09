@@ -36,7 +36,7 @@ For a reproducible install without Git, use this line in a pip requirements file
 recastcrps @ https://huggingface.co/spaces/pgg-engineering/recastcrps/resolve/8b5a3d11d5fc3671c1d471a014b386570d320eee/recastcrps-0.1.0.tar.gz#sha256=a0f29d0159932c85d52613770db944708eedd513a63395e5169a78e15130d746
 ```
 
-Run `python -m pip install -r requirements.txt` in a virtual environment. If Linux reports that it cannot find `clang++` and GCC is installed, run `CC=gcc CXX=g++ python -m pip install -r requirements.txt`. Either build requires a C++17 compiler and CPython headers.
+Run `python -m pip install -r requirements.txt` in a virtual environment. If Linux reports that it cannot find `clang++` and GCC is installed, run `CC=gcc CXX=g++ python -m pip install -r requirements.txt`. Either build requires a C++17 compiler and CPython headers. The pinned source archive passed the Python tests and the three-storm replay with GCC on x86-64 Linux under CPython 3.13.18.
 
 From this directory run `python -m pip install .` with a GCC or Clang C++17 toolchain and CPython development headers. The extension has no runtime package dependencies. A C++ caller can copy [recastcrps.hpp](include/recastcrps.hpp) directly.
 

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="319" viewBox="0 0 360 319" role="img" aria-labelledby="title desc">
+  <title id="title">Hurricane Lee: score the members present in this cycle</title>
+  <desc id="desc">Wind intensity from the NOAA GEFS run initialized September 3, 2023 at 18 UTC and verified September 6 at 12 UTC. The observed wind was 60 knots. Each row shows the same 31 slots from AC00 to AP30. Thirteen current forecasts give empirical CRPS 17.615385 knots. Carrying eight earlier forecasts forward yields 21 members and CRPS 19.916100 knots, 2.300715 knots higher.</desc>
+  <style>
+    text { font-family: 'Instrument Sans', Arial, sans-serif; fill: #141619 }
+    .title { font-weight: 600; font-size: 19px }
+    .label { font-weight: 600; font-size: 16px }
+    .info { font-size: 13px }
+    .number { font-family: 'IBM Plex Mono', monospace; font-size: 14px }
+    .rule { stroke: #DADDE1 }
+    .empty { fill: none; stroke: #72767D; stroke-width: 1.5 }
+    .carried { fill: #315BFF }
+    @media (prefers-reduced-motion: no-preference) {
+      .slots .carried { animation: add-members .55s ease-out 1 }
+      @keyframes add-members { from { opacity: 0 } to { opacity: 1 } }
+    }
+  </style>
+  <rect width="360" height="319" fill="#FAFAFA"/>
+  <g fill="#141619">
+    <text x="17" y="26" class="title">Which wind forecasts count?</text>
+    <text x="17" y="49" class="info">Lee · 3 Sep 2023, 18 UTC initialization</text>
+    <text x="17" y="68" class="info">6 Sep, 12 UTC verification · 60 kn observed</text>
+    <path class="rule" d="M17 81H343"/>
+    <text x="17" y="106" class="label">Current cycle</text>
+    <text x="343" y="106" class="number" text-anchor="end">13 / 31</text>
+    <g class="slots">
+    <path class="empty" d="M21.5 125h5"><title>AC00: absent</title></path>
+    <path class="empty" d="M31.9 125h5"><title>AP01: absent</title></path>
+    <path class="empty" d="M42.3 125h5"><title>AP02: absent</title></path>
+    <path class="empty" d="M52.7 125h5"><title>AP03: absent</title></path>
+    <path class="empty" d="M63.1 125h5"><title>AP04: absent</title></path>
+    <path class="empty" d="M73.5 125h5"><title>AP05: absent</title></path>
+    <circle cx="86.4" cy="125" r="3.5"><title>AP06: 52 kn</title></circle>
+    <path class="empty" d="M94.3 125h5"><title>AP07: absent</title></path>
+    <path class="empty" d="M104.7 125h5"><title>AP08: absent</title></path>
+    <path class="empty" d="M115.1 125h5"><title>AP09: absent</title></path>
+    <circle cx="128.0" cy="125" r="3.5"><title>AP10: 33 kn</title></circle>
+    <circle cx="138.4" cy="125" r="3.5"><title>AP11: 32 kn</title></circle>
+    <path class="empty" d="M146.3 125h5"><title>AP12: absent</title></path>
+    <path class="empty" d="M156.7 125h5"><title>AP13: absent</title></path>
+    <path class="empty" d="M167.1 125h5"><title>AP14: absent</title></path>
+    <path class="empty" d="M177.5 125h5"><title>AP15: absent</title></path>
+    <circle cx="190.4" cy="125" r="3.5"><title>AP16: 33 kn</title></circle>
+    <circle cx="200.8" cy="125" r="3.5"><title>AP17: 27 kn</title></circle>
+    <circle cx="211.2" cy="125" r="3.5"><title>AP18: 31 kn</title></circle>
+    <circle cx="221.6" cy="125" r="3.5"><title>AP19: 43 kn</title></circle>
+    <path class="empty" d="M229.5 125h5"><title>AP20: absent</title></path>
+    <circle cx="242.4" cy="125" r="3.5"><title>AP21: 42 kn</title></circle>
+    <circle cx="252.8" cy="125" r="3.5"><title>AP22: 40 kn</title></circle>
+    <circle cx="263.2" cy="125" r="3.5"><title>AP23: 46 kn</title></circle>
+    <circle cx="273.6" cy="125" r="3.5"><title>AP24: 28 kn</title></circle>
+    <circle cx="284.0" cy="125" r="3.5"><title>AP25: 41 kn</title></circle>
+    <path class="empty" d="M291.9 125h5"><title>AP26: absent</title></path>
+    <circle cx="304.8" cy="125" r="3.5"><title>AP27: 47 kn</title></circle>
+    <path class="empty" d="M312.7 125h5"><title>AP28: absent</title></path>
+    <path class="empty" d="M323.1 125h5"><title>AP29: absent</title></path>
+    <path class="empty" d="M333.5 125h5"><title>AP30: absent</title></path>
+    </g>
+    <text x="17" y="153" class="number">CRPS 17.615385 kn</text>
+    <path class="rule" d="M17 169H343"/>
+    <text x="17" y="195" class="label">Carry earlier values forward</text>
+    <text x="343" y="195" class="number" text-anchor="end">21 / 31</text>
+    <g class="slots">
+    <path class="empty" d="M21.5 214h5"><title>AC00: absent</title></path>
+    <path class="empty" d="M31.9 214h5"><title>AP01: absent</title></path>
+    <path class="carried" d="M44.8 209.5l4.5 4.5-4.5 4.5-4.5-4.5Z"><title>AP02: 26 kn from the earlier cycle</title></path>
+    <path class="empty" d="M52.7 214h5"><title>AP03: absent</title></path>
+    <path class="carried" d="M65.6 209.5l4.5 4.5-4.5 4.5-4.5-4.5Z"><title>AP04: 34 kn from the earlier cycle</title></path>
+    <path class="carried" d="M76.0 209.5l4.5 4.5-4.5 4.5-4.5-4.5Z"><title>AP05: 28 kn from the earlier cycle</title></path>
+    <circle cx="86.4" cy="214" r="3.5"><title>AP06: 52 kn</title></circle>
+    <path class="carried" d="M96.8 209.5l4.5 4.5-4.5 4.5-4.5-4.5Z"><title>AP07: 23 kn from the earlier cycle</title></path>
+    <path class="carried" d="M107.2 209.5l4.5 4.5-4.5 4.5-4.5-4.5Z"><title>AP08: 47 kn from the earlier cycle</title></path>
+    <path class="empty" d="M115.1 214h5"><title>AP09: absent</title></path>
+    <circle cx="128.0" cy="214" r="3.5"><title>AP10: 33 kn</title></circle>
+    <circle cx="138.4" cy="214" r="3.5"><title>AP11: 32 kn</title></circle>
+    <path class="carried" d="M148.8 209.5l4.5 4.5-4.5 4.5-4.5-4.5Z"><title>AP12: 21 kn from the earlier cycle</title></path>
+    <path class="empty" d="M156.7 214h5"><title>AP13: absent</title></path>
+    <path class="empty" d="M167.1 214h5"><title>AP14: absent</title></path>
+    <path class="empty" d="M177.5 214h5"><title>AP15: absent</title></path>
+    <circle cx="190.4" cy="214" r="3.5"><title>AP16: 33 kn</title></circle>
+    <circle cx="200.8" cy="214" r="3.5"><title>AP17: 27 kn</title></circle>
+    <circle cx="211.2" cy="214" r="3.5"><title>AP18: 31 kn</title></circle>
+    <circle cx="221.6" cy="214" r="3.5"><title>AP19: 43 kn</title></circle>
+    <path class="empty" d="M229.5 214h5"><title>AP20: absent</title></path>
+    <circle cx="242.4" cy="214" r="3.5"><title>AP21: 42 kn</title></circle>
+    <circle cx="252.8" cy="214" r="3.5"><title>AP22: 40 kn</title></circle>
+    <circle cx="263.2" cy="214" r="3.5"><title>AP23: 46 kn</title></circle>
+    <circle cx="273.6" cy="214" r="3.5"><title>AP24: 28 kn</title></circle>
+    <circle cx="284.0" cy="214" r="3.5"><title>AP25: 41 kn</title></circle>
+    <path class="carried" d="M294.4 209.5l4.5 4.5-4.5 4.5-4.5-4.5Z"><title>AP26: 25 kn from the earlier cycle</title></path>
+    <circle cx="304.8" cy="214" r="3.5"><title>AP27: 47 kn</title></circle>
+    <path class="empty" d="M312.7 214h5"><title>AP28: absent</title></path>
+    <path class="empty" d="M323.1 214h5"><title>AP29: absent</title></path>
+    <path class="carried" d="M336.0 209.5l4.5 4.5-4.5 4.5-4.5-4.5Z"><title>AP30: 38 kn from the earlier cycle</title></path>
+    </g>
+    <text x="17" y="242" class="number">CRPS 19.916100 kn</text>
+    <path class="rule" d="M17 257H343"/>
+    <circle cx="21" cy="278" r="3.5"/><text x="31" y="282" class="info">Current</text>
+    <path class="carried" d="M99 273.5l4.5 4.5-4.5 4.5-4.5-4.5Z"/><text x="109" y="282" class="info">Carried</text>
+    <path class="empty" d="M174 278h5"/><text x="186" y="282" class="info">Absent</text>
+    <text x="17" y="305" class="info">One mark per GEFS member, AC00 through AP30.</text>
+  </g>
+</svg>

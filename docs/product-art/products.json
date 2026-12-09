@@ -190,7 +190,11 @@
       "slug": "edgechime",
       "name": "EdgeChime",
       "source": "https://github.com/pgg898200-ship-it/streamsieve/tree/main/edgechime",
-      "demo": "https://huggingface.co/spaces/pgg-engineering/edgechime",
+      "demo": "https://pgg898200-ship-it.github.io/cachepin/edgechime/antimeridian/",
+      "workflow": {
+        "label": "Cartesian floor map",
+        "url": "https://pgg898200-ship-it.github.io/cachepin/edgechime/"
+      },
       "space": "https://huggingface.co/spaces/pgg-engineering/edgechime",
       "lines": [
         "Find which rectangular",
@@ -271,6 +275,10 @@
       "name": "RecastCRPS",
       "source": "https://github.com/pgg898200-ship-it/streamsieve/tree/main/integrations/recastcrps",
       "demo": "https://huggingface.co/spaces/pgg-engineering/recastcrps",
+      "workflow": {
+        "label": "Partial cycles with xskillscore",
+        "url": "https://github.com/pgg898200-ship-it/streamsieve/blob/main/integrations/recastcrps/examples/README.md#score-forecasts-with-missing-members-in-xskillscore"
+      },
       "space": "https://huggingface.co/spaces/pgg-engineering/recastcrps",
       "lines": [
         "Update an ensemble forecast’s",
