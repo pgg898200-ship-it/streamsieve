@@ -275,10 +275,16 @@
       "name": "RecastCRPS",
       "source": "https://github.com/pgg898200-ship-it/streamsieve/tree/main/integrations/recastcrps",
       "demo": "https://huggingface.co/spaces/pgg-engineering/recastcrps",
-      "workflow": {
-        "label": "Partial cycles with xskillscore",
-        "url": "https://github.com/pgg898200-ship-it/streamsieve/blob/main/integrations/recastcrps/examples/README.md#score-forecasts-with-missing-members-in-xskillscore"
-      },
+      "workflow": [
+        {
+          "label": "Partial cycles with xskillscore",
+          "url": "https://github.com/pgg898200-ship-it/streamsieve/blob/main/integrations/recastcrps/examples/README.md#score-forecasts-with-missing-members-in-xskillscore"
+        },
+        {
+          "label": "Compare scoring frequency",
+          "url": "https://pgg898200-ship-it.github.io/cachepin/recastcrps/"
+        }
+      ],
       "space": "https://huggingface.co/spaces/pgg-engineering/recastcrps",
       "lines": [
         "Update an ensemble forecast’s",
