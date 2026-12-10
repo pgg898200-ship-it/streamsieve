@@ -43,3 +43,25 @@ Measurements are warm process timings on one shared Linux host using one logical
 After 5,000 warm-up edits, a separate trace timed 20,000 individual Python update-and-score calls on 8,192 members with weights 1–8. The timer starts after unpacking the revision and stops when the score returns. A matching empty block measured timer overhead between alternating 500-record blocks. Unadjusted nearest-rank measurements were **211 ns p50, 301 ns p95, and 361 ns p99**. The empty bracket measured 50, 50, and 51 ns respectively. The longest timed call was 45,417 ns.
 
 Run `python comparison/tail.py` with the locally built package. [tail.json](tail.json) records both duration histograms, affinity, source digests, timer resolution, and Python version. These are in-process call latencies on one pinned CPU. The main table reports medians of whole-workload means.
+
+
+## Score individual GEFS revisions or completed forecasts
+
+PGG replayed the complete 31-member Lee, Milton and Beryl wind forecasts on December 10, 2026. For each of 32 storm and verifying-time pairs, the first complete cycle initializes the ensemble. The 297 subsequent complete cycles supply 9,207 member submissions, including unchanged values. The archive supplies forecast snapshots. Within-cycle member arrival order is simulated using the CSV column order. Partial cycles are excluded from this timing comparison.
+
+| Method | Every member, score loop (µs/update) | Every member, including setup (µs/update) | Completed snapshots, including setup (µs/cycle) |
+| --- | ---: | ---: | ---: |
+| RecastCRPS | 0.279 | 0.678 | 17.517 |
+| scoringrules NumPy, one call per score | 45.494 | 45.506 | 48.399 |
+| scoringrules Numba, one call per score | 25.667 | 25.680 | 30.070 |
+| scoringrules NumPy, batch | 0.656 | 1.176 | 8.367 |
+| scoringrules Numba, batch | 0.273 | 0.697 | 5.380 |
+
+The middle column includes RecastCRPS initialization on the comparison suite’s 4,097-value support, or construction of the intermediate forecast matrices for the batch methods. The final column starts from the same Python lists of complete snapshots for all methods and includes setup, conversions and scoring. Batches contain only cycles for the same verifying time. These are medians of seven whole-replay averages on one pinned Intel Xeon Platinum 8370C core, following one warm-up per method. Disk I/O and compilation are excluded. No individual request percentile is inferred from the averages.
+
+All five methods agreed on every checked score to an absolute tolerance of 10⁻¹⁰ knots. For every-member scoring, RecastCRPS matched the NumPy batch reference exactly on this trace. The [raw times and runtime versions](storm_revisions.json) include each repetition. To repeat on Linux, install the dependencies listed above, then run the following from the RecastCRPS directory.
+
+```sh
+cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c "$cpu" python comparison/storm_revisions.py
+```

@@ -1,5 +1,11 @@
 # RecastCRPS adoption evidence
 
+## December 10, 2026
+
+Public searches verified **0 unique independent integrating repositories** cumulatively, and 0 independent reproductions, citations or integration requests. GitHub repository, code, dependency-manifest and issue searches, Crossref, public web search and Space discussions were checked.
+
+PGG ran the [three-storm timing comparison](comparison/README.md#score-individual-gefs-revisions-or-completed-forecasts) using NOAA inputs. The parent repository had 0 stars and 0 forks, and the Space had 0 likes. Verified download and bot-traffic counts were unavailable.
+
 ## December 9, 2026
 
 | Signal | Verified |
