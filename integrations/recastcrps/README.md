@@ -56,6 +56,23 @@ panel.erase(1)               # withdraw agent 1's forecast
 
 To evaluate records retrospectively, group forecasts by the time and quantity they predict. Use the observed value once it becomes available. For a simulation with a known target, the score can also be queried during the run. Lower scores indicate that the ensemble distribution was closer to the observation.
 
+## Install on an offline x86-64 Linux worker
+
+On a connected x86-64 Linux machine running CPython 3.12 with glibc 2.24 or newer, stage the 0.1.0 wheel and its pinned digest.
+
+```sh
+python -m pip download --no-cache-dir --dest wheelhouse -r https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/a7d9cd5a77f8cb995b8106eb0c671f949d7c108f/integrations/recastcrps/wheels/requirements-linux-cp312.txt
+echo 'recastcrps==0.1.0 --hash=sha256:3870ee020fe788d9218e25f5e7823770c21b66551b93610b0d3a91a9149a064e' > offline.txt
+```
+
+Copy `wheelhouse/` and `offline.txt` to the worker with the same Python ABI and platform. From their parent directory, run this in the worker’s virtual environment.
+
+```sh
+python -m pip --isolated install --disable-pip-version-check --no-cache-dir --no-index --only-binary=:all: --find-links=wheelhouse --require-hashes -r offline.txt
+```
+
+To run the bundled forecast replay there as well, copy the [replay directory](replay/) and run `python replay/partial_cycles.py`. This replay uses the installed extension and the Python standard library.
+
 ## Attribute a revision
 
 ```python
