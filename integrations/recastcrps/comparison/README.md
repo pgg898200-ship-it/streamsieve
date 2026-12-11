@@ -65,3 +65,5 @@ All five methods agreed on every checked score to an absolute tolerance of 10⁻
 cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c "$cpu" python comparison/storm_revisions.py
 ```
+
+The [ARM64 repetition](../verification/2026-12-11/arm64/README.md) compares the same updates and completed forecasts across two CPU architectures.

@@ -1,5 +1,18 @@
 # RecastCRPS adoption evidence
 
+## December 11, 2026
+
+| Signal | Verified |
+| --- | --- |
+| Unique independent integrating repositories | 0 found cumulatively |
+| Independent reproductions, citations and integration requests | 0 found in each category |
+| PGG-owned measurements | [ARM64 replay of three storms](verification/2026-12-11/arm64/README.md), 9,207 submissions and 297 completed forecast cycles |
+| Parent repository stars / forks | 0 / 0 |
+| Space likes | 0 |
+| Downloads and bot traffic | Counts unavailable |
+
+Checks covered public repositories, requirements and pyproject files, GitHub code and issues, Crossref, public web results and Space discussions. The portfolio catalogue and the CachePin-hosted guide are PGG-owned.
+
 ## December 10, 2026
 
 Public searches verified **0 unique independent integrating repositories** cumulatively, and 0 independent reproductions, citations or integration requests. GitHub repository, code, dependency-manifest and issue searches, Crossref, public web search and Space discussions were checked.
