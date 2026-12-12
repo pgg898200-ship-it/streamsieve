@@ -1,0 +1,29 @@
+name: RecastCRPS offline bundle
+on:
+  push:
+    branches: [verify/recastcrps-offline-gefs-20261212]
+    paths: [.github/workflows/recastcrps-offline-gefs.yml]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned public bundle
+        run: |
+          curl -fsSL 'https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/dd1b5052cd9e18542a8d5da1d5594ec5a33118f5/integrations/recastcrps/offline/recastcrps-0.1.0-gefs.zip' -o replay.zip
+          echo '9c72b29060499e127380f0d652abc1abd3b24d69dcbd4e6270095b70f2804971  replay.zip' | sha256sum -c -
+          python -m zipfile -e replay.zip .
+      - name: Install and replay with the network disconnected
+        working-directory: recastcrps-gefs
+        run: |
+          test "$(uname -m)" = aarch64
+          sudo unshare --net -- sudo -u "$(id -un)" bash -eu -c '
+            "$1" -m venv env
+            CC=/missing CXX=/missing env/bin/python -m pip --isolated install --no-cache-dir --disable-pip-version-check --no-index --only-binary=:all: --find-links=wheels --require-hashes -r requirements.txt
+            env/bin/python replay/partial_cycles.py
+          ' bash "$(command -v python)"
