@@ -16,6 +16,8 @@ On a Neoverse-N2 ARM64 runner, scoring each local revision to a 4,096-member ens
 
 ## Try it
 
+[Download the offline GEFS replay](offline/recastcrps-0.1.0-gefs.zip?raw=true) to check 353 forecast cycles for Lee, Milton and Beryl without cloning this repository. The 62,892-byte ZIP includes the forecast tables, replay code and hash-pinned CPython 3.12 wheels for x86-64 and ARM64 Linux with glibc 2.24 or newer. Its SHA-256 is `9c72b29060499e127380f0d652abc1abd3b24d69dcbd4e6270095b70f2804971`. [Offline instructions](offline/README.md)
+
 For CPython 3.12 on x86-64 or ARM64 Linux with glibc 2.24 or newer, run this command in a virtual environment. pip selects the wheel for the host and checks its SHA-256 digest. Both wheels install without a compiler.
 
 ```sh
