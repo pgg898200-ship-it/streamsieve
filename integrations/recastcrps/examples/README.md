@@ -8,19 +8,20 @@ The `member` dimension follows [xskillscore's ensemble interface](https://xskill
 
 ## Compare member withdrawals with xskillscore
 
-Run from the RecastCRPS source directory in a CPython 3.12 virtual environment. On compatible x86-64 Linux systems, [install the prebuilt wheel](../README.md#try-it), then run the commands below. For a source build, first install RecastCRPS with `python -m pip install .` using a C++17 compiler and Python headers.
+Run from the RecastCRPS source directory in a CPython 3.12 virtual environment. On compatible x86-64 and ARM64 Linux systems, [install the prebuilt wheel](../README.md#try-it), then run the commands below. For a source build, first install RecastCRPS with `python -m pip install .` using a C++17 compiler and Python headers.
 
 ```sh
 python -m pip install 'xskillscore==0.0.29'
 python examples/xskillscore_withdrawals.py
 ```
 
-The [example](xskillscore_withdrawals.py) reads the bundled Lee and Milton forecast cycles. RecastCRPS keeps one ensemble per verifying time and replaces its 31 member forecasts in initialization order. xskillscore scores the completed panels in a batch, then drops each named member in turn and scores the remaining 30. Passing `dim=[]` preserves each cycle. Both paths use equally weighted empirical CRPS and compare scores in knots.
+The [example](xskillscore_withdrawals.py) reads the bundled Lee, Milton and Beryl forecast cycles. RecastCRPS keeps one ensemble per verifying time and replaces its 31 member forecasts in initialization order. xskillscore scores the completed panels in a batch, then drops each named member in turn and scores the remaining 30. Passing `dim=[]` preserves each cycle. Both paths use equally weighted empirical CRPS and compare scores in knots.
 
 | Storm | Complete cycles | Full and withdrawal scores checked | Largest absolute difference |
 | --- | ---: | ---: | ---: |
 | Lee | 124 | 3,968 | 2.84 × 10⁻¹⁴ kn |
 | Milton | 61 | 1,952 | 2.84 × 10⁻¹⁴ kn |
+| Beryl | 144 | 4,608 | 3.20 × 10⁻¹⁴ kn |
 
 The November 26 check used xskillscore 0.0.29, xarray 2026.9.0, properscoring 0.1, pandas 3.1.1 and NumPy 2.3.5. The script raises an assertion if any absolute difference exceeds 10⁻¹⁰ knots. These complete-panel checks cover integer wind speeds, equal weights and a common observation for each target. [xskillscore ensemble CRPS](https://xskillscore.readthedocs.io/en/stable/api/xskillscore.crps_ensemble.html) · [NOAA inputs and exact withdrawal reference](../replay/README.md)
 
@@ -68,17 +69,8 @@ The [replay](../replay/xskillscore_partial.py) reads the complete and partial sn
 | --- | ---: | ---: | ---: | ---: |
 | Lee | 8 | 8 | 204 | 44 |
 | Milton | 2 | 2 | 58 | 4 |
+| Beryl | 14 | 14 | 410 | 24 |
 
 ![Lee at 18 UTC on September 3, 2023. The 13 current winds score 17.615385 knots. Carrying eight earlier winds forward scores 19.916100 knots across 21 members.](partial-members.svg)
 
-The CSVs record snapshots with at least one reported wind, in integer knots. A blank cell carries no arrival timestamp. For another storm in this format, supply the directory containing both `NAME_gefs.csv` and `NAME_gefs_partial.csv`. For example, the Beryl fixtures from [PR #18](https://github.com/pgg898200-ship-it/streamsieve/pull/18) can be checked separately from the bundled inputs.
-
-```sh
-beryl_dir=$(mktemp -d)
-base=https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/e5277f38574c2a6db00586ee705b7cf3ac2ea80a/integrations/recastcrps/replay
-curl -fsSL "$base/beryl_gefs.csv" -o "$beryl_dir/beryl_gefs.csv"
-curl -fsSL "$base/beryl_gefs_partial.csv" -o "$beryl_dir/beryl_gefs_partial.csv"
-python replay/xskillscore_partial.py --replay-dir "$beryl_dir" beryl
-```
-
-Those two pinned files give 424 checked scores across 14 partial Beryl cycles and 24 absent slots.
+The CSVs record snapshots with at least one reported wind, in integer knots. A blank cell carries no arrival timestamp. For another storm in this format, supply the directory containing both `NAME_gefs.csv` and `NAME_gefs_partial.csv`. Select a single bundled storm with `python replay/xskillscore_partial.py beryl`, or use `--replay-dir` for a local dataset.

@@ -76,5 +76,5 @@ def replay(storm, *, directory=Path(__file__).parent, reference=pairwise_score):
 
 
 if __name__ == "__main__":
-    for name in ("lee", "milton"):
+    for name in ("lee", "milton", "beryl"):
         replay(name)

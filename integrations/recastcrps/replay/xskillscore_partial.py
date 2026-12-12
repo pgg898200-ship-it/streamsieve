@@ -17,8 +17,8 @@ def batch_score(winds, observed):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("storms", nargs="*", default=["lee", "milton"],
-                        help="storm names used in the GEFS CSV filenames (default: lee milton)")
+    parser.add_argument("storms", nargs="*", default=["lee", "milton", "beryl"],
+                        help="storm names used in the GEFS CSV filenames (default: lee milton beryl)")
     parser.add_argument("--replay-dir", type=Path, default=Path(__file__).parent,
                         help="directory containing <storm>_gefs.csv and <storm>_gefs_partial.csv")
     args = parser.parse_args()

@@ -1,5 +1,31 @@
 # RecastCRPS adoption evidence
 
+## December 9, 2026
+
+| Signal | Verified |
+| --- | --- |
+| Unique independent integrating repositories | 0 found cumulatively |
+| Independent reproductions, citations, integration requests | 0 found in each category |
+| PGG-owned install and replay | Anonymous build from the pinned Space archive on CPython 3.13.18, nine Python tests, 353 Lee, Milton and Beryl cycles |
+| Parent repository stars / forks | 0 / 0 |
+| Space likes | 0 |
+| Downloads and bot traffic | Counts unavailable |
+
+Public repository and code searches, requirements and pyproject files, GitHub issues, Space discussions, Crossref and web searches yielded no verified downstream use. The December 8 [partial-cycle comparison](https://github.com/pgg898200-ship-it/streamsieve/pull/18#issuecomment-7521350455) was also run by PGG.
+
+## December 7, 2026
+
+| Signal | Verified |
+| --- | --- |
+| Unique independent integrating repositories | 0 found cumulatively |
+| Independent reproductions, citations, integration requests | 0 found in each category |
+| Project-owned verification | [Beryl replay](replay/README.md#replay-hurricane-beryl-with-missing-members), 158 NOAA cycles |
+| Parent repository stars / forks | 0 / 0 |
+| Space likes | 0 |
+| Downloads and bot traffic | No verified counts |
+
+Searches covered public GitHub repositories, code, requirements files, pyproject files and issues, Crossref, public web results and Space discussions. The input data came from NOAA. PGG ran the replay.
+
 ## December 6, 2026
 
 | Signal | Evidence verified to date |

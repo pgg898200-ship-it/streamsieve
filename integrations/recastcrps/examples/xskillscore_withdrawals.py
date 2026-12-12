@@ -1,4 +1,4 @@
-"""Check RecastCRPS revisions against batch xskillscore for two NOAA storms."""
+"""Check RecastCRPS revisions against batch xskillscore for three NOAA storms."""
 
 from pathlib import Path
 
@@ -44,7 +44,7 @@ def compare_cycles(frame):
 
 if __name__ == "__main__":
     replay = Path(__file__).resolve().parents[1] / "replay"
-    for storm in ("lee", "milton"):
+    for storm in ("lee", "milton", "beryl"):
         frame = pd.read_csv(replay / f"{storm}_gefs.csv")
         cycles, error = compare_cycles(frame)
         print(f"{storm}: {cycles} cycles, {32 * cycles} scores, max error {error:.3g} kn")
