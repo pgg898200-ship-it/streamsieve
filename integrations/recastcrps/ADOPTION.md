@@ -1,5 +1,18 @@
 # RecastCRPS adoption evidence
 
+## December 13, 2026
+
+| Signal | Verified |
+| --- | --- |
+| Unique independent integrating repositories | 0 found cumulatively |
+| Independent reproductions, citations and integration requests | 0 found in each category |
+| Project-owned examples and benchmarks | [Three-storm comparison on two architectures](verification/2026-12-11/arm64/README.md) and [offline bundle](offline/README.md) |
+| Parent repository stars / forks | 0 / 0 |
+| Space likes | 0 |
+| Downloads and bot traffic | Counts unavailable |
+
+Public searches covered GitHub repositories, dependency manifests, code and issues, Space discussions, Crossref and the public web. The three-storm measurements and the portfolio guide were produced by PGG.
+
 ## December 9, 2026
 
 | Signal | Verified |
