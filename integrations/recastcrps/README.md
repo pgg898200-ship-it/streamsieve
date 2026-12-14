@@ -14,6 +14,8 @@ On one AMD EPYC 9V74 core, a revision followed immediately by a best-and-worst w
 
 On a Neoverse-N2 ARM64 runner, scoring each local revision to a 4,096-member ensemble took 86 ns with RecastCRPS and 195 ns with the Fenwick comparator. For the same-sized dynamic withdrawal-extremes benchmark reported above, ordered Fenwick led at 200 ns versus 248 ns for RecastCRPS. Both comparisons use medians of seven run averages. [ARM64 results, full baselines and latency](verification/2026-12-03/arm64/README.md). The [next-day repeat](verification/2026-12-04/arm64/README.md) reproduced the fastest implementation in all 17 native scenarios.
 
+For the Lee, Milton and Beryl forecasts, the timing depends on when a score is needed. On ARM64, scoring after each simulated member submission averaged 0.662 µs with RecastCRPS and 17.063 µs with an immediate scoringrules Numba call, including setup. When only completed forecasts needed scores, batched Numba averaged 4.05 µs per cycle and RecastCRPS averaged 15.41 µs. [Compare both architectures and reproduce the replay](verification/2026-12-11/arm64/README.md).
+
 ## Try it
 
 [Download the offline GEFS replay](offline/recastcrps-0.1.0-gefs.zip?raw=true) to check 353 forecast cycles for Lee, Milton and Beryl without cloning this repository. The 62,892-byte ZIP includes the forecast tables, replay code and hash-pinned CPython 3.12 wheels for x86-64 and ARM64 Linux with glibc 2.24 or newer. Its SHA-256 is `9c72b29060499e127380f0d652abc1abd3b24d69dcbd4e6270095b70f2804971`. [Offline instructions](offline/README.md)
