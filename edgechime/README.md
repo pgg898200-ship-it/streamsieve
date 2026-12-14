@@ -4,6 +4,12 @@ Emit the zone IDs that a moving agent entered or left. One immutable index serve
 
 **[Try it on Hugging Face](https://huggingface.co/spaces/pgg-engineering/edgechime) · [Download the source](https://huggingface.co/spaces/pgg-engineering/edgechime/resolve/main/source.zip) · [GitHub source](https://github.com/pgg898200-ship-it/streamsieve/tree/edgechime-v0.1/edgechime) · [Use the labeled replay](https://huggingface.co/datasets/pgg-engineering/edgechime-bench)**
 
+### Track a Leaflet marker across the antimeridian
+
+The core indexes rectangular zones in a plane. For a GeoJSON bounding box that crosses the date line, use the separate geographic adapter. It accepts `[west, south, east, north]` and reports the original zone ID when a marker enters or leaves. It compares the two sampled endpoints. A zone crossed entirely between samples produces no event.
+
+[Use the GeoJSON adapter with a Leaflet marker](https://github.com/pgg898200-ship-it/streamsieve/blob/eb0bb021da73cd1cbe72f60ba8390402b72eb493/edgechime/examples/antimeridian/README.md#track-a-leaflet-marker-in-a-wrapped-world) · [Step through nine moves across the date line](https://pgg898200-ship-it.github.io/cachepin/edgechime/antimeridian/)
+
 ## Measured performance
 
 At **100,000 broad, overlapping rectangles**, short moves took **4.66 µs/update**. Upstream Flatbush with one cached point query and a membership diff took **535.75 µs**, and an independent boundary grid took **48.58 µs**. All three produced the same 84,551 enter and exit events. On the full Porto GPS replay with 8,192 generated zones the times were **0.34, 1.31 and 0.49 µs/update**. The GPS observations are real. The subscriptions are synthetic.
