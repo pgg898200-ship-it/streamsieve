@@ -29,7 +29,13 @@ The November 26 check used xskillscore 0.0.29, xarray 2026.9.0, properscoring 0.
 
 Run `python examples/xskillscore_withdrawals.py --control-weight 2` to give AC00 mass two and each of the other 30 members mass one. The winds and verifying observations come from NOAA. The weights in this example are illustrative. On withdrawal, the example drops the member and its mass together, then checks the score of the renormalized distribution against xskillscore.
 
-For the Beryl forecast initialized June 29, 2024 at 12 UTC and valid July 1 at 12 UTC, AC00 predicted 82 knots and the verifying intensity was 115 knots. Doubling AC00's weight changed empirical CRPS from 45.939646 to 45.143555 knots. This was the largest absolute change among the 329 complete cycles in the three bundled storms.
+The command prints the change in full-panel CRPS (weighted minus equal) for the cycle with the largest absolute change. It counts each complete cycle once, treating differences within 10⁻¹⁰ knots as ties. At mass two it reports:
+
+```text
+AC00 mass 2 versus 1, 329 complete cycles: 135 lower, 194 higher, 0 tied (within 1e-10 kn)
+Largest absolute change: beryl, init 2024062912 UTC, valid 2024070112 UTC, AC00 82 kn, observed 115 kn
+Equal 45.939646 kn, weighted 45.143555 kn, change -0.796092 kn
+```
 
 ## StreamSieve
 
