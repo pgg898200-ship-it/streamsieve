@@ -15,7 +15,7 @@ python -m pip install 'xskillscore==0.0.29'
 python examples/xskillscore_withdrawals.py
 ```
 
-The [example](xskillscore_withdrawals.py) reads the bundled Lee, Milton and Beryl forecast cycles. RecastCRPS keeps one ensemble per verifying time and replaces its 31 member forecasts in initialization order. xskillscore scores the completed panels in a batch, then drops each named member in turn and scores the remaining 30. Passing `dim=[]` preserves each cycle. Both paths use equally weighted empirical CRPS and compare scores in knots.
+The [example](xskillscore_withdrawals.py) reads the bundled Lee, Milton and Beryl forecast cycles. RecastCRPS keeps one ensemble per verifying time and replaces its 31 member forecasts in initialization order. xskillscore scores the completed panels in a batch, then drops each named member in turn and scores the remaining 30. Passing `dim=[]` preserves each cycle. By default, both paths use equally weighted empirical CRPS and compare scores in knots.
 
 | Storm | Complete cycles | Full and withdrawal scores checked | Largest absolute difference |
 | --- | ---: | ---: | ---: |
@@ -24,6 +24,18 @@ The [example](xskillscore_withdrawals.py) reads the bundled Lee, Milton and Bery
 | Beryl | 144 | 4,608 | 3.20 × 10⁻¹⁴ kn |
 
 The November 26 check used xskillscore 0.0.29, xarray 2026.9.0, properscoring 0.1, pandas 3.1.1 and NumPy 2.3.5. The script raises an assertion if any absolute difference exceeds 10⁻¹⁰ knots. These complete-panel checks cover integer wind speeds, equal weights and a common observation for each target. [xskillscore ensemble CRPS](https://xskillscore.readthedocs.io/en/stable/api/xskillscore.crps_ensemble.html) · [NOAA inputs and exact withdrawal reference](../replay/README.md)
+
+### Give the control member double weight
+
+Run `python examples/xskillscore_withdrawals.py --control-weight 2` to give AC00 mass two and each of the other 30 members mass one. The winds and verifying observations come from NOAA. The weights in this example are illustrative. On withdrawal, the example drops the member and its mass together, then checks the score of the renormalized distribution against xskillscore.
+
+The command prints the change in full-panel CRPS (weighted minus equal) for the cycle with the largest absolute change. It counts each complete cycle once, treating differences within 10⁻¹⁰ knots as ties. At mass two it reports:
+
+```text
+AC00 mass 2 versus 1, 329 complete cycles: 135 lower, 194 higher, 0 tied (within 1e-10 kn)
+Largest absolute change: beryl, init 2024062912 UTC, valid 2024070112 UTC, AC00 82 kn, observed 115 kn
+Equal 45.939646 kn, weighted 45.143555 kn, change -0.796092 kn
+```
 
 ## StreamSieve
 
