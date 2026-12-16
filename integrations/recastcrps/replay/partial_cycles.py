@@ -1,5 +1,6 @@
 """Replay complete and partial NOAA GEFS cycles, omitting unavailable members."""
 
+import argparse
 import csv
 from itertools import groupby
 from math import isclose
@@ -76,5 +77,7 @@ def replay(storm, *, directory=Path(__file__).parent, reference=pairwise_score):
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__,
+                            epilog="For unequal masses, run weighted_withdrawals.py --help.").parse_args()
     for name in ("lee", "milton", "beryl"):
         replay(name)
