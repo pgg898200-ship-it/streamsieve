@@ -103,6 +103,30 @@ python replay/extract_lee.py --storm beryl --partial-only
 
 Cycles with no positive member winds have no empirical distribution to score and are excluded. The default extraction still writes only complete cycles.
 
+## Check weighted withdrawals on complete and partial forecasts
+
+From the RecastCRPS directory, run `python replay/weighted_withdrawals.py --control-weight 2` after installing the package. The command gives AC00 an illustrative mass of two and each other reported member a mass of one. An absent member contributes zero mass. Withdrawing a reported member removes its entire mass and renormalizes the remaining distribution. This example verifies historical forecast scores against observations in knots.
+
+To use the [offline GEFS kit](../offline/README.md), download this single script on a connected machine and copy it into the extracted kit’s `recastcrps-gefs/replay/` directory. The following download command assumes the current directory is `recastcrps-gefs`:
+
+```sh
+curl -fL https://raw.githubusercontent.com/pgg898200-ship-it/streamsieve/a274b02afcbbdbf5c7cac3277c812952893f65da/integrations/recastcrps/replay/weighted_withdrawals.py -o replay/weighted_withdrawals.py
+```
+
+After installing the wheel with the kit’s instructions, run this on the worker from `recastcrps-gefs`:
+
+```sh
+env/bin/python replay/weighted_withdrawals.py --control-weight 2
+```
+
+The script uses the installed wheel and Python’s standard library. For each of 353 cycles it checks the full score and every reported member’s withdrawal against the integral of the squared difference between the forecast and observed cumulative distributions. For each absent member it checks that the original slot returns `None`. On the tested Linux x86-64 wheel, all 11,224 numeric scores matched the integer reference rounded to binary64. The script requires agreement within 10⁻¹⁰ knots.
+
+| Storm | Cycles | Scores on complete panels | Scores on partial panels | Absent slots |
+| --- | ---: | ---: | ---: | ---: |
+| Lee | 132 | 3,968 | 212 | 44 |
+| Milton | 63 | 1,952 | 60 | 4 |
+| Beryl | 158 | 4,608 | 424 | 24 |
+
 ## Replay Hurricane Beryl with missing members
 
 The Beryl fixture covers all 14 daily 12 UTC best-track observations from June 28 through July 11, 2024, including the extratropical phase. Of 168 possible initialization and target pairs, 144 had all 31 members, 14 had between 28 and 30, and 10 had no qualifying panel. The complete-cycle replay checked 4,464 member updates against the pairwise CRPS definition.
