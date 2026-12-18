@@ -16,9 +16,12 @@ STORMS = {
     "beryl": ("al022024", "2024062812", "2024071112"),
     "lee": ("al132023", "2023090612", "2023091612"),
     "milton": ("al142024", "2024100512", "2024101112"),
+    "otis": ("ep182023", "2023102112", "2023102512"),
 }
 # Pin uncompressed data. NOAA can recompress an unchanged archive.
 DECKS = {
+    "aep182023": "71ad242420f7bf200757519d1a282fbc4da9306a4ccbd688f30f6febac8ce303",
+    "bep182023": "7961e6e6efdc75391312146a9c9364f4220d9fa3e6d7eedd1d1e4b8275907fba",
     "aal022024": "fb0fbc1de400fec8b6ecf2732eed81e03cb7d6e397620be5b0b40ba57f2231ea",
     "bal022024": "1a91d2c11ab92448caf50b3c91fdc7b85ea615d71937ca0d416911bf5dae7462",
     "aal142024": "ff22195e57856976f6ccb7bff7971f78ce0252fd14ee13fa37d177aa9dc7ce41",
@@ -77,6 +80,8 @@ if __name__ == "__main__":
     parser.add_argument("--storm", choices=STORMS, default="lee")
     parser.add_argument("--partial-only", action="store_true",
                         help="write nonempty cycles missing at least one positive member wind")
+    parser.add_argument("--output-dir", type=Path, default=Path(__file__).parent,
+                        help="directory for the extracted forecast CSV (default: beside this script)")
     args = parser.parse_args()
     storm = args.storm
     deck, first, last = STORMS[storm]
@@ -85,7 +90,8 @@ if __name__ == "__main__":
     if args.partial_only:
         result = [row for row in result if None in row[3:]]
     suffix = "_partial" if args.partial_only else ""
-    destination = Path(__file__).with_name(f"{storm}_gefs{suffix}.csv")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    destination = args.output_dir / f"{storm}_gefs{suffix}.csv"
     with destination.open("w", encoding="ascii", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["target_utc", "init_utc", "observed_kt", *MEMBERS])

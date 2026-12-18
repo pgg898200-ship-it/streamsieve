@@ -141,3 +141,25 @@ python replay/extract_lee.py --storm beryl --partial-only
 ```
 
 The extractor verifies both uncompressed NOAA inputs by SHA-256. The expected CSV digests are `6b1298c9ec9a5aad25e13c193a77665bf6e7deed6edeb624b39795a253591201` for complete cycles and `409d65956b26f8d8bbd2710f9da68d30ff2eb77c72360a5b6b6b6374cd990309` for partial cycles.
+
+## Replay Hurricane Otis from NOAA forecast files
+
+Run these commands from `integrations/recastcrps` with the [released wheel installed](../README.md#try-it). The extractor downloads the eastern Pacific [GEFS forecast deck](https://ftp.nhc.noaa.gov/atcf/archive/2023/aep182023.dat.gz) and [best-track observations](https://ftp.nhc.noaa.gov/atcf/archive/2023/bep182023.dat.gz) and verifies their uncompressed SHA-256 digests. It writes complete and partial cycles to the selected directory.
+
+```sh
+python replay/extract_lee.py --storm otis --output-dir otis-data
+python replay/extract_lee.py --storm otis --partial-only --output-dir otis-data
+```
+
+The files cover five daily 12 UTC verification times from October 21 through 25, 2023, at leads of 6 to 72 hours. Of 60 possible forecast cycles, 45 had all 31 members, 14 were partial and one had no usable member. The resulting CSV digests are `bb9efcec6e2e564e09edcf7e046d76d755576d2479c164ff598c82de6ef8253e` (complete) and `8244a8cb42ec19a56e7888d134f2318a48bdd08ed0a38f2d38aecc282ccea4f2` (partial).
+
+Both checks can run offline once the two CSVs are available.
+
+```sh
+python replay/weighted_withdrawals.py --replay-dir otis-data --control-weight 2 otis
+python replay/partial_cycles.py --replay-dir otis-data otis
+```
+
+With illustrative AC00 mass two, the 0.1.0 Linux x86-64 wheel matched the empirical-CDF calculation on 1,440 complete-panel scores and 429 partial-panel scores. The 19 absent slots returned `None`. In the equal-weight check, carrying a previous wind forward affected ten cycles. The largest absolute difference was 0.362914 knots.
+
+For another extracted storm, replace `otis` with the shared prefix of `NAME_gefs.csv` and `NAME_gefs_partial.csv` in your directory. Both commands expect the same 31 named members, forecast winds on the 0–255 integer-knot grid and a common best-track observation per verifying time.

@@ -32,10 +32,10 @@ def error(score, members, observed):
     return abs(score - expected)
 
 
-def replay(storm, control_weight):
+def replay(storm, control_weight, *, directory=Path(__file__).parent):
     rows = []
     for suffix in ("", "_partial"):
-        path = Path(__file__).with_name(f"{storm}_gefs{suffix}.csv")
+        path = directory / f"{storm}_gefs{suffix}.csv"
         with path.open(newline="") as source:
             rows.extend(csv.DictReader(source))
     rows.sort(key=lambda row: (row["target_utc"], row["init_utc"]))
@@ -75,9 +75,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--control-weight", type=int, default=2,
                         help="positive integer mass for AC00 (default: 2); all other masses are 1")
+    parser.add_argument("storms", nargs="*", default=["lee", "milton", "beryl"],
+                        help="storm filename prefixes (default: lee milton beryl)")
+    parser.add_argument("--replay-dir", type=Path, default=Path(__file__).parent,
+                        help="directory containing <storm>_gefs.csv and <storm>_gefs_partial.csv")
     args = parser.parse_args()
     if not 1 <= args.control_weight <= 2**31 - len(MEMBERS):
         parser.error("AC00 mass must be positive and total mass must fit a signed 32-bit integer")
     print(f"AC00 mass {args.control_weight}, other members mass 1")
-    for storm in ("lee", "milton", "beryl"):
-        replay(storm, args.control_weight)
+    for storm in args.storms:
+        replay(storm, args.control_weight, directory=args.replay_dir)

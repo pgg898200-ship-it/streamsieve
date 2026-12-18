@@ -77,7 +77,12 @@ def replay(storm, *, directory=Path(__file__).parent, reference=pairwise_score):
 
 
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__,
-                            epilog="For unequal masses, run weighted_withdrawals.py --help.").parse_args()
-    for name in ("lee", "milton", "beryl"):
-        replay(name)
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     epilog="For unequal masses, see weighted_withdrawals.py.")
+    parser.add_argument("storms", nargs="*", default=["lee", "milton", "beryl"],
+                        help="storm filename prefixes (default: lee milton beryl)")
+    parser.add_argument("--replay-dir", type=Path, default=Path(__file__).parent,
+                        help="directory containing <storm>_gefs.csv and <storm>_gefs_partial.csv")
+    args = parser.parse_args()
+    for storm in args.storms:
+        replay(storm, directory=args.replay_dir)
