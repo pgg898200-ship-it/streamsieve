@@ -67,3 +67,14 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c "$cpu" p
 ```
 
 The [ARM64 repetition](../verification/2026-12-11/arm64/README.md) compares the same updates and completed forecasts across two CPU architectures.
+
+## Score an extracted storm
+
+Pass a directory containing complete-panel files named `NAME_gefs.csv` and the storm names to benchmark. For Hurricane Otis, [extract the NOAA cycles](../replay/README.md#replay-hurricane-otis-from-noaa-forecast-files) into `otis-data`, then run from the RecastCRPS directory with the dependencies above.
+
+```sh
+cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c "$cpu" python comparison/storm_revisions.py --replay-dir otis-data otis
+```
+
+The five verifying times each use their first complete cycle for initialization. The remaining 40 complete cycles yield 1,240 single-member revisions in slot order. Partial cycles are excluded from this timing comparison. On one Xeon Platinum 8573C core, RecastCRPS took 0.709 µs per revision including setup. The fastest scoringrules configuration for the same outputs, a Numba batch built from the edits, took 0.929 µs per revision. When scoring only completed cycles, the Numba batch took 6.23 µs per cycle and RecastCRPS took 17.84 µs. These are medians of seven whole-replay averages after warm-up. [All five methods and raw timings](otis_revisions.json)
