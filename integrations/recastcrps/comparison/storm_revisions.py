@@ -1,4 +1,5 @@
 """Measure complete GEFS cycles replayed as individual member revisions."""
+import argparse
 import csv
 import json
 import os
@@ -16,9 +17,8 @@ from recastcrps import Ensemble
 from scoringrules_bench import SUPPORT, cpu_name, run_batch, run_online
 
 
-def traces():
-    replay = Path(__file__).resolve().parents[1] / "replay"
-    for storm in ("lee", "milton", "beryl"):
+def traces(replay, storms):
+    for storm in storms:
         with (replay / f"{storm}_gefs.csv").open() as source:
             reader = csv.DictReader(source)
             members = reader.fieldnames[3:]
@@ -74,7 +74,16 @@ def completed_cycles(panels, expected):
 
 
 def main():
-    panels = dict(traces())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay-dir", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "replay",
+                        help="directory containing NAME_gefs.csv complete-panel files")
+    parser.add_argument("storms", nargs="*", default=["lee", "milton", "beryl"],
+                        help="storm names (default: lee milton beryl)")
+    args = parser.parse_args()
+    panels = dict(traces(args.replay_dir, args.storms))
+    if not panels:
+        parser.error("at least one verifying time needs two complete forecast cycles")
     sr.set_config(numba=False)
     expected = {key: run_batch(*data)[2] for key, data in panels.items()}
     methods = ["recast", "numpy_online", "numba_online", "numpy_batch", "numba_batch"]
@@ -105,7 +114,7 @@ def main():
         "completed_cycle_comparison": completed_cycles(panels, expected),
         "panels": len(panels), "revisions": edits,
         "revisions_by_storm": {s: sum(len(d[2]) for (storm, _), d in panels.items() if storm == s)
-                               for s in ("lee", "milton", "beryl")},
+                               for s in args.storms},
         "max_abs_error_kn": maximum_error, "setup_and_score_ns": results,
         "median_ns_per_revision": {
             name: {"score": statistics.median(s for _, s in runs) / edits,
