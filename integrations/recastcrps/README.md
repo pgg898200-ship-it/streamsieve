@@ -28,6 +28,14 @@ python -m pip install -r https://raw.githubusercontent.com/pgg898200-ship-it/str
 
 Run this requirements file as its own pip command. It disables package indexes for that invocation. [x86-64 wheel build](https://github.com/pgg898200-ship-it/streamsieve/tree/d1ded86e362068ee9f83766c032bc848b0e14e3c/integrations/recastcrps/wheels) · [ARM64 wheel build](https://github.com/pgg898200-ship-it/streamsieve/tree/c84db8fd40f6025dbb25984f27149dd3212b1a08/integrations/recastcrps/wheels) · [Native ARM64 install and forecast replay](https://github.com/pgg898200-ship-it/streamsieve/actions/runs/47669492588/job/146145038956)
 
+On CPython 3.9, install the corrected source in a virtual environment with a C++17 compiler and Python development headers. The original 0.1.0 source archive can silently round fractional forecast ticks toward zero on this interpreter. The pinned revision rejects fractional ticks and accepts integer-valued objects that implement `__index__`.
+
+```sh
+python -m pip install --force-reinstall 'https://codeload.github.com/pgg898200-ship-it/streamsieve/tar.gz/5ab85f76e625e2042414bfe52f8f16ca1fd11f9c#subdirectory=integrations/recastcrps'
+```
+
+The corrected source still reports version 0.1.0. The reinstall flag also updates environments that already have the original archive installed.
+
 Install the [source distribution from Hugging Face](https://huggingface.co/spaces/pgg-engineering/recastcrps/resolve/main/recastcrps-0.1.0.tar.gz), install the GitHub release branch below, or build from source.
 
 ```sh
