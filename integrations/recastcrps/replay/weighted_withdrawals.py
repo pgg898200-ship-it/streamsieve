@@ -3,7 +3,7 @@
 import argparse
 import csv
 from collections import Counter
-from itertools import groupby, pairwise
+from itertools import groupby
 from math import isclose
 from pathlib import Path
 
@@ -18,7 +18,8 @@ def cdf_score(members, observed):
         mass[wind] += weight
     total = sum(mass.values())
     cumulative = numerator = 0
-    for left, right in pairwise(sorted(mass.keys() | {observed})):
+    boundaries = sorted(mass.keys() | {observed})
+    for left, right in zip(boundaries, boundaries[1:]):
         cumulative += mass[left]
         gap = cumulative - (total if observed <= left else 0)
         numerator += (right - left) * gap**2
