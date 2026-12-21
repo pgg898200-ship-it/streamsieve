@@ -12,13 +12,15 @@ On one AMD EPYC 9V74 core, a revision followed immediately by a best-and-worst w
 
 ## Try it
 
-Install the [source distribution from Hugging Face](https://huggingface.co/spaces/pgg-engineering/recastcrps/resolve/main/recastcrps-0.1.0.tar.gz), install the GitHub release branch below, or build from source.
+Install this release branch in a virtual environment with Git, a C++17 compiler and CPython development headers. On CPython 3.9, the original 0.1.0 archive can truncate fractional forecast and observation values. This branch rejects those inputs and accepts integer-valued objects through `__index__`. Both builds report version 0.1.0, so use `--force-reinstall` to replace an existing installation.
 
 ```sh
-python -m pip install "recastcrps @ git+https://github.com/pgg898200-ship-it/streamsieve.git@release/recastcrps-0.1.0#subdirectory=integrations/recastcrps"
+python -m pip install --force-reinstall "recastcrps @ git+https://github.com/pgg898200-ship-it/streamsieve.git@release/recastcrps-0.1.0#subdirectory=integrations/recastcrps"
 ```
 
-From this directory run `python -m pip install .` with a GCC or Clang C++17 toolchain and CPython development headers. The extension has no runtime package dependencies. A C++ caller can copy [recastcrps.hpp](include/recastcrps.hpp) directly.
+For CPython 3.10 and newer, the original [0.1.0 source archive](https://huggingface.co/spaces/pgg-engineering/recastcrps/resolve/main/recastcrps-0.1.0.tar.gz) is also available.
+
+From this directory run `python -m pip install --force-reinstall .` with a GCC or Clang C++17 toolchain and CPython development headers. The extension has no runtime package dependencies. A C++ caller can copy [recastcrps.hpp](include/recastcrps.hpp) directly.
 
 ```python
 from recastcrps import Ensemble

@@ -48,7 +48,9 @@ PyObject* translate_exception() {
 }
 
 bool as_int32(PyObject* obj, int32_t& out) {
-    const long long value = PyLong_AsLongLong(obj);
+    OwnedRef integer(PyNumber_Index(obj));
+    if (!integer) return false;
+    const long long value = PyLong_AsLongLong(integer.get());
     if (value == -1 && PyErr_Occurred()) return false;
     if (value < std::numeric_limits<int32_t>::min() ||
         value > std::numeric_limits<int32_t>::max()) {
